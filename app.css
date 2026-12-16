@@ -321,3 +321,34 @@ details.more summary{cursor:pointer;font-weight:600;min-height:32px}
 .m-scalebox i{display:block;height:6px;border:2px solid var(--ink);border-top:0}
 .m-legend{position:absolute;left:0;right:0;bottom:0;margin:0;padding:10px max(14px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px));font-size:12.5px;color:var(--muted);background:linear-gradient(transparent,var(--map-bg) 40%)}
 body.mapopen{overflow:hidden}
+
+.seg{grid-template-columns:1fr 1fr}.acts{grid-template-columns:1fr}
+#ai{text-align:center;margin:0}#ai[data-ready="yes"]{color:var(--ink)}
+#gallery{margin-top:20px}.photos{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.photos button{background:transparent;color:inherit;border:0;padding:0;cursor:pointer;font:inherit;font-size:13px}
+.photos img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px;margin-bottom:6px}
+#reopen{width:100%;margin-top:16px}
+.journey,.station{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.journey{font-size:14px;margin-bottom:10px}
+.journey span,.leg{color:var(--muted);font-size:12px}
+.station{width:100%;padding:0;background:none;color:var(--ink);font:inherit;font-weight:600;min-height:36px;border:0;text-align:left;cursor:pointer}
+.station span{color:var(--gold-ink);font-size:21px}
+.done .station span{font-size:13px;white-space:nowrap}
+.stop p{font-size:15px;line-height:1.45;margin:4px 0 12px}
+.leg{display:block;margin:7px 0 0}
+.stop .btn{width:100%}
+.minimap{height:clamp(125px,20vh,210px);margin-bottom:20px}
+.stage{touch-action:pan-y;cursor:auto;width:min(100%,440px);aspect-ratio:auto;height:clamp(240px,52svh,560px)}
+#frame{object-fit:contain}
+#badge{position:absolute;top:10px;left:10px;display:grid;justify-items:center;background:rgba(12,17,28,.76);border:1px solid #f1d48e55;border-radius:12px;padding:4px 10px 8px;color:#ffe1a3;font-size:12px;pointer-events:none}
+#badge svg{position:static;width:84px;height:42px}
+#badge .sil-open{fill:currentColor}
+.stage.scanning #badge{box-shadow:0 0 18px #f1d48e88}
+.refs summary{cursor:pointer;color:var(--muted);padding:8px 0}
+.refs a{display:block;color:var(--gold-ink);padding:9px 0}
+.minimap{height:clamp(195px,28svh,280px);display:grid;grid-template-columns:1fr auto;grid-template-rows:minmax(0,1fr) 40px;align-items:center;background:var(--panel)}
+.minimap svg{grid-column:1/-1;background:var(--map-bg)}
+.minimap .m-cap,.expandmap{position:static;background:none;color:var(--ink);font-size:13px;font-weight:600;text-align:left;padding:0 12px}
+.expandmap{color:var(--gold-ink);padding-left:0}
+.m-legend{background:var(--panel);line-height:1.35}
+.m-scalebox{bottom:calc(82px + env(safe-area-inset-bottom,0px))}

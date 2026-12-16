@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <title>Семь высоток Москвы</title>
-<meta name="description" content="Офлайн-велоквест по семи сталинским высоткам Москвы">
+<meta name="description" content="Велоквест по семи сталинским высоткам Москвы">
 <meta name="theme-color" content="#1E2B48">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="7 ключей">
 <meta name="format-detection" content="telephone=no">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest?v=1.8.0">
+<link rel="icon" href="icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="fonts.css">
-<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="app.css?v=1.8.0">
 </head>
 <body>
 <div class="wrap">
@@ -23,7 +23,7 @@
   <div class="bar">
     <div class="bar-top"><h1 class="disp">Семь высоток Москвы</h1>
       <button class="tipbtn" id="tipBtn" aria-pressed="false" aria-label="Показать подсказки и пояснения" title="Подсказки">?</button></div>
-    <p class="tip">Велоквест по сталинским высоткам. Работает без интернета и без GPS.</p>
+    <p class="tip">Велоквест по сталинским высоткам.</p>
     <div class="word" id="word" aria-label="Собранное слово"></div>
   </div>
   <div class="tabs" role="tablist">
@@ -31,85 +31,42 @@
     <button role="tab" id="tab-keys" data-tab="keys">Ключи</button>
     <button role="tab" id="tab-cam" data-tab="cam">Камера</button>
   </div>
-
   <section class="screen" id="scr-route" hidden>
-    <p class="hint-line tip">Москва спрятала семь ключей от неба. Каждый ключ: силуэт короны одной из высоток. Он сработает только там, где рисунок совпадёт с настоящим зданием.</p>
     <div id="routeTop" class="routetop"></div>
-    <button class="minimap" id="miniMap" type="button" aria-label="Открыть карту маршрута"><svg id="miniSvg" aria-hidden="true"></svg><span class="m-cap" id="miniCap">Открыть карту</span></button>
+    <button class="minimap" id="miniMap" type="button" aria-label="Открыть карту маршрута"><svg id="miniSvg" aria-hidden="true"></svg><span class="m-cap" id="miniCap"></span><span class="expandmap">Вся карта ↗</span></button>
     <ol class="route" id="route"></ol>
   </section>
-
   <section class="screen" id="scr-keys" hidden>
     <p class="hint-line tip">Закрытые ключи без названий: выбери тот, чья форма подходит к зданию перед тобой.</p>
     <div class="keys" id="keys"></div>
-  </section>
-
+<div id="gallery"></div></section>
   <section class="screen" id="scr-cam" hidden>
     <div class="stage" id="stage">
       <canvas id="frame" width="720" height="1280"></canvas>
-      <canvas id="dbg" width="240" height="427" hidden></canvas>
-      <svg id="ov" viewBox="0 0 720 1280" preserveAspectRatio="none" aria-hidden="true">
-        <defs><filter id="glowF" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
-        <g id="ovG">
-          <path id="ovBody" fill="none" stroke="#F1D48E" stroke-width="2" stroke-dasharray="6 8" vector-effect="non-scaling-stroke" opacity=".8"></path>
-          <polygon id="ovKey" fill="rgba(241,212,142,.18)" stroke="#F1D48E" stroke-width="3" stroke-linejoin="round" vector-effect="non-scaling-stroke"></polygon>
-          <path id="ovTrace" pathLength="1" fill="none" stroke="#FFF1C9" stroke-width="9" stroke-linejoin="round" stroke-linecap="round" filter="url(#glowF)"></path>
-        </g>
-      </svg>
-      <div class="scanline" aria-hidden="true"></div>
-      <div class="badge tip" id="badge">Ключ</div>
-      <div class="zoomread mono" id="zoomread">2.0×</div>
+<div id="badge"></div><div class="scanline" aria-hidden="true"></div>
       <div class="stagemsg" id="stageMsg" hidden></div>
       <div class="flash" id="flash"></div>
     </div>
-
     <div class="ctrls">
       <div class="seg" role="group" aria-label="Источник кадра">
         <button id="src-camera" data-src="camera" aria-pressed="true">Камера</button>
         <button id="src-photo" data-src="photo" aria-pressed="false">Фото</button>
-        <button id="src-demo" data-src="demo" aria-pressed="false">Тренировка</button>
-      </div>
-      <input type="file" id="photoInput" accept="image/*" hidden>
-      <label class="f" id="standWrap" hidden><span class="tip">Тренировка: у какого здания вы «стоите»</span>
-        <select id="stand" aria-label="Тренировка: у какого здания вы стоите"></select>
-      </label>
+</div><input type="file" id="photoInput" accept="image/*" hidden>
       <p class="small" id="srcNote" hidden></p>
-      <div class="two">
-        <label class="f"><span class="tip">Зум камеры</span>
-          <input type="range" aria-label="Зум камеры" id="zoom" min="1" max="10" step="0.1" value="2">
-        </label>
-        <div class="sz" aria-label="Размер ключа">
-          <button class="sq" id="smaller" aria-label="Уменьшить ключ">−</button>
-          <button class="sq" id="bigger" aria-label="Увеличить ключ">+</button>
-        </div>
-      </div>
-      <p class="small tip">Совмести контур с верхушкой и нажми «Сверить». Тяни ключ пальцем, масштабируй щипком.</p>
       <div class="acts">
         <button class="btn" id="checkBtn">Сверить</button>
-        <button class="btn2" id="snapBtn">Подтянуть</button>
-      </div>
+</div>
       <div class="result" id="result" hidden>
         <h4 id="resTitle"></h4>
-        <div class="meter tip" aria-hidden="true"><i id="meterFill" style="width:0%"></i><b id="meterMark"></b></div>
-        <div class="nums mono tip" id="resNums"></div>
         <p class="small" id="resHint"></p>
       </div>
       <details class="more" id="moreBox">
         <summary>Если не получается</summary>
         <div class="ctrls">
-          <button class="btn2" id="photoPass" disabled>Фото-зачёт (после 4 неудач)</button>
-          <div class="two">
-            <label class="f">Кодовое слово организатора
-              <input type="text" id="code" autocomplete="off" autocapitalize="characters" placeholder="спросите у организатора">
-            </label>
-            <button class="btn2" id="codeBtn">Открыть</button>
-          </div>
+<p class="small">Помести башню в центр кадра. Проверь, что шпиль виден целиком и перед зданием нет деревьев.</p>
           <button class="btn2" id="howBtn">Как играть</button>
-          <div class="tip ctrls">
-            <label class="check"><input type="checkbox" id="dbgToggle"> Показать маску неба и рёбра</label>
-            <p class="small">Голубое: пиксели, которые алгоритм считает небом. Жёлтое: рёбра. Точки контура: зелёная прошла обе проверки, оранжевая одну, красная ни одной.</p>
-            <button class="btn2" id="editorBtn">Редактор контуров</button>
-            <div class="cfg"><table id="cfgTable"></table></div>
+<div class="ctrls">
+<button class="btn2 tip" id="editorBtn">Редактор контуров</button>
             <button class="btn2" id="resetBtn">Сбросить прогресс</button>
             <p class="small mono" id="buildInfo"></p>
           </div>
@@ -119,9 +76,7 @@
   </section>
 </main>
 </div>
-
 <div class="sheet" id="sheet" hidden><div class="card" id="sheetCard" role="dialog" aria-modal="true"></div></div>
-
 <div class="editor" id="editor" hidden>
   <div class="edbar">
     <button class="btn2" id="edClose">Готово</button>
@@ -145,10 +100,8 @@
   <input type="file" id="edFile" accept="image/*" hidden>
   <input type="file" id="edImportFile" accept="application/json,.json" hidden>
 </div>
-
 <canvas id="fx" class="fxc" aria-hidden="true"></canvas>
 <div class="toast" id="toast" hidden></div>
-
 <div class="mapfull" id="mapFull" hidden role="dialog" aria-label="Карта маршрута">
   <svg id="mapSvg" aria-label="Карта: тропа и точки маршрута"></svg>
   <div class="m-top"><b class="disp">Карта маршрута</b><button type="button" id="mapClose" aria-label="Закрыть карту">✕</button></div>
@@ -156,17 +109,1197 @@
     <button type="button" id="mapIn" aria-label="Приблизить">+</button>
     <button type="button" id="mapOut" aria-label="Отдалить">−</button>
     <button type="button" id="mapFit" aria-label="Показать весь маршрут">⤢</button>
-    <button type="button" id="mapLocate" aria-label="Где я (нужен GPS; без интернета работает)">◎</button>
   </div>
   <div class="m-scalebox"><i id="mapScale"></i><span id="mapScaleT" class="mono"></span></div>
-  <p class="m-legend">Здания спрятаны: на карте только тропа. Номер в кольце: куда идти. Здание появится, когда откроешь ключ.</p>
+  <p class="m-legend">Цифры обозначают точки съёмки. На месте пройденных точек появляются буквы. Схема не учитывает дорожные ограничения.</p>
 </div>
-<script src="data.js"></script>
-<script src="map-data.js"></script>
-<script src="mapview.js"></script>
-<script src="scan-core.js"></script>
-<script src="recognizer.js"></script>
-<script src="fx.js"></script>
-<script src="app.js"></script>
+<script>
+/* ============ КОНТЕНТ КВЕСТА ============
+   Здесь только данные: точки, тексты, факты и заводские контуры.
+   Контуры из keys.json (пакет из редактора) и правки на телефоне накладываются поверх. */
+/* ============ КЛЮЧИ ============
+   half: правая половина контура сверху вниз, x∈[0,1], y∈[0,1] вверх, от (0,1) до (1,0).
+   Полный контур = half + зеркальная левая половина. aspect = высота / ширина.
+   Контуры схематичные: уточнить по фото с точек. */
+const KEYS = [
+ {id:'mgu', name:'Главное здание МГУ', letter:'И', aspect:0.87, spire:0.78, next:'≈ 6,6 км',
+  stop:"Университетская площадь. Смотрите на юго-запад, в сторону главного здания.",
+  story:"С Воробьёвых гор над Москвой поднимается самая высокая из семи башен. От основания главного здания МГУ до вершины звезды около 240 метров.",
+  half:[[0,1],[0.035,0.977],[0.017,0.93],[0.012,0.89],[0.012,0.784],[0.058,0.777],[0.075,0.757],[0.075,0.698],[0.127,0.684],[0.133,0.518],[0.266,0.505],[0.266,0.292],[0.682,0.286],[0.769,0.292],[0.769,0.392],[0.809,0.442],[0.838,0.485],[0.884,0.508],[0.925,0.485],[0.954,0.442],[1,0.409],[1,0]]},
+ {id:'ukr', name:'Гостиница «Украина»', letter:'С', aspect:1.45, spire:0.66, next:'≈ 1,9 км',
+  stop:"Смоленская набережная. Смотрите на запад, через Москву-реку.",
+  story:"Гостиница «Украина» открылась 25 мая 1957 года. С противоположного берега хорошо видно, как от длинных боковых корпусов здание уступами поднимается к шпилю.",
+  half:[[0,1],[0.02,0.70],[0.07,0.66],[0.07,0.52],[0.14,0.50],[0.14,0.38],[0.22,0.36],[0.26,0.52],[0.30,0.36],[0.44,0.34],[0.44,0.24],[0.62,0.22],[0.66,0.34],[0.70,0.22],[1,0.20],[1,0]]},
+ {id:'mid', name:'Здание МИД', letter:'Т', aspect:0.95, spire:0.58, next:'≈ 3,9 км',
+  stop:"Смоленский бульвар. Смотрите на северо-запад, в сторону Смоленской площади.",
+  story:"Посмотрите на вершину здания МИД. Среди семи московских высоток только у этой на шпиле нет пятиконечной звезды.",
+  half:[[0,1],[0.03,0.72],[0.08,0.60],[0.12,0.58],[0.12,0.42],[0.30,0.40],[0.30,0.24],[0.60,0.24],[0.60,0.08],[1,0.08],[1,0]]},
+ {id:'kud', name:'Высотка на Кудринской', letter:'О', aspect:1.205, spire:0.81, next:'≈ 6,5 км',
+  stop:"У входа в Московский зоопарк посмотрите на юго-восток, в сторону Кудринской площади.",
+  story:"У этой высотки два привычных имени. В старых путеводителях её можно встретить как дом на площади Восстания, а москвичи называли её «домом авиаторов».",
+  half:[[0,1],[0.03,0.967],[0.03,0.809],[0.14,0.793],[0.14,0.685],[0.3,0.664],[0.3,0.643],[0.42,0.568],[0.42,0.386],[0.42,0.261],[0.6,0.245],[0.75,0.261],[0.75,0.373],[1,0.373],[1,0]]},
+ {id:'krv', name:'Высотка у Красных Ворот', letter:'Р', aspect:1.05, spire:0.55, next:'≈ 3,1 км',
+  stop:"Садовая-Черногрязская улица. Смотрите на северо-запад вдоль Садового кольца.",
+  story:"У Красных Ворот два сооружения пришлось строить как одно целое. В высотку встроили северный вестибюль станции метро, а под землёй прокладывали наклонный ход для эскалаторов.",
+  half:[[0,1],[0.015,0.58],[0.06,0.55],[0.06,0.46],[0.20,0.44],[0.20,0.34],[0.40,0.33],[0.40,0.22],[0.64,0.21],[0.64,0.11],[1,0.10],[1,0]]},
+ {id:'len', name:'Гостиница «Ленинградская»', letter:'И', aspect:0.85, spire:0.74, next:'≈ 4,7 км',
+  stop:"Со стороны Ярославского вокзала смотрите на юго-запад, через Комсомольскую площадь.",
+  story:"У площади трёх вокзалов стоит самая низкая из семи высоток. «Ленинградская» поднимается примерно на 136 метров. Рассмотрите верхние ярусы башни, а затем сравните их с Казанским вокзалом.",
+  half:[[0,1],[0.03,0.78],[0.08,0.74],[0.20,0.56],[0.20,0.46],[0.30,0.44],[0.38,0.56],[0.46,0.42],[0.58,0.40],[0.58,0.30],[0.68,0.28],[0.76,0.40],[0.84,0.26],[1,0.24],[1,0]]},
+ {id:'kot', name:'Дом на Котельнической', letter:'Я', aspect:1.188, spire:0.84, next:'финиш',
+  stop:"С Большого Устьинского моста смотрите на восток, чуть южнее по направлению к набережной.",
+  story:"Дом на Котельнической набережной строили в два этапа. Часть комплекса уже стояла до войны, а знакомый силуэт со шпилем появился только в начале 1950-х.",
+  half:[[0,1],[0.012,0.98],[0.018,0.931],[0.024,0.847],[0.085,0.837],[0.091,0.709],[0.158,0.724],[0.176,0.768],[0.188,0.714],[0.2,0.648],[0.394,0.663],[0.418,0.531],[0.467,0.526],[0.473,0.281],[0.539,0.286],[0.558,0.431],[0.588,0.434],[0.697,0.449],[0.842,0.454],[0.855,0.403],[0.909,0.439],[0.976,0.441],[0.988,0.319],[1,0]]}
+];
+const EXTRA = [
+  {
+    "facts": [
+      "Здание возвели в 1949–1953 годах. Коллектив архитекторов возглавлял Лев Руднев.",
+      "У центральной части 32 этажа.",
+      "Если присмотреться к боковым башням, можно найти не только часы, но и термометр с барометром.",
+      "Звезду обрамляют колосья. Вместе они образуют круг диаметром около девяти метров.",
+      "На этажах с 24-го по 31-й располагается Музей землеведения МГУ."
+    ],
+    "visit": "Перед поездкой проверьте на сайте Музея землеведения, открыта ли экспозиция для посетителей.",
+    "refs": [
+      [
+        "МГУ · проект",
+        "https://www.mos.ru/upload/documents/files/5138/mgy.pdf#page=12"
+      ],
+      [
+        "Музей землеведения",
+        "https://museum.msu.ru/"
+      ],
+      [
+        "МГУ · башни и часы",
+        "https://teacher.msu.ru/sites/default/files/resursy/%D0%A2%D0%B0%D1%80%D0%B0%D0%BD%D0%B5%D1%86%20%D0%98.%D0%9F.%20%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%20-%20%D1%80%D0%B0%D0%B7%D0%B2%D0%B8%D0%B2%D0%B0%D1%8E%D1%89%D0%B8%D0%B9%D1%81%D1%8F%20%D0%BC%D0%B5%D0%B3%D0%B0%D0%BF%D0%BE%D0%BB%D0%B8%D1%81.pdf#page=8"
+      ]
+    ]
+  },
+  {
+    "facts": [
+      "Над проектом работали Аркадий Мордвинов и Вячеслав Олтаржевский. Главным конструктором был Павел Красильников.",
+      "По мере роста стен башенные краны поднимали себя на следующий этаж.",
+      "Для стройки разработали насос, который подавал раствор на высоту до 40 метров.",
+      "В отеле есть диорама Москвы 1977 года. Это анимированный макет города.",
+      "В коллекции гостиницы больше 1200 картин и 57 скульптур."
+    ],
+    "visit": "Уточните у гостиницы, когда можно посмотреть диораму.",
+    "refs": [
+      [
+        "Российское историческое общество",
+        "https://historyrussia.org/sobytiya/25-maya-1957-goda-torzhestvenno-otkrylas-gostinitsa-ukraina.html"
+      ],
+      [
+        "Коллекция гостиницы",
+        "https://www.ukraina-hotel.ru/"
+      ]
+    ]
+  },
+  {
+    "facts": [
+      "Проект создали Владимир Гельфрейх и Михаил Минкус.",
+      "На первых чертежах башня заканчивалась без шпиля.",
+      "К моменту изменения проекта нагрузки уже рассчитали. Поэтому первый шпиль сделали облегчённым.",
+      "У центральной части 27 этажей. С двух сторон к ней примыкают 16-этажные объёмы.",
+      "За ними высота снова меняется. Края здания образуют два шестиэтажных крыла."
+    ],
+    "visit": "Осмотрите фасад со Смоленской площади.",
+    "refs": [
+      [
+        "Культура.РФ",
+        "https://www.culture.ru/institutes/11209/zdanie-mid"
+      ],
+      [
+        "Документы Мосгорнаследия",
+        "https://www.mos.ru/upload/documents/files/3198/MID2170505.pdf#page=14"
+      ],
+      [
+        "Обследование здания",
+        "https://niizhb.online/projects/obsledovanie/zdanie-mid-rossii/"
+      ]
+    ]
+  },
+  {
+    "facts": [
+      "Площадь Восстания — прежнее название Кудринской площади.",
+      "Высотку строило Министерство авиационной промышленности. Многие квартиры получили его сотрудники.",
+      "Торжественная закладка состоялась в 1947 году, а строительство шло с 1950 по 1954 год.",
+      "Архитекторы дома — Михаил Посохин и Ашот Мндоянц. За инженерную часть отвечал М. Н. Вохомский.",
+      "На первом этаже работал «Гастроном № 15 на Пресне», один из крупнейших магазинов своего времени."
+    ],
+    "visit": "Осмотрите дом со стороны Кудринской площади. Подъезды жилые.",
+    "refs": [
+      [
+        "Карточка памятника",
+        "https://mosculture.ru/object/zhiloj-dom-1950-1954-gg-arh-posohin-m-v-mndoyants-a-a-inzh-vohomskij-m-n/"
+      ],
+      [
+        "Историко-культурная экспертиза",
+        "https://www.mos.ru/upload/documents/files/3564/GIKEKydrinskaya1chastkorrektirovka.pdf#page=8"
+      ]
+    ]
+  },
+  {
+    "facts": [
+      "Над проектом работали Алексей Душкин и Борис Мезенцев.",
+      "В одном комплексе разместили служебные помещения и квартиры.",
+      "Чтобы провести подземные работы, строители искусственно заморозили грунт.",
+      "При замерзании земля расширилась и приподняла край фундамента на несколько сантиметров.",
+      "Инженеры заранее рассчитали, как изменится наклон здания после оттаивания грунта. Эту поправку учли при строительстве."
+    ],
+    "visit": "Найдите вход в метро на первом этаже. Для поездки нужен билет.",
+    "refs": [
+      [
+        "Историко-культурная экспертиза",
+        "https://www.mos.ru/upload/documents/files/7825/AKTGIKEsprilSadovayaSpasskaya21FKRkorr240824SadovayaSpasskaya21FKRkorr240824.pdf#page=12"
+      ],
+      [
+        "Московское наследие",
+        "https://www.mos.ru/upload/documents/files/8632/MosNas1_2025Spv11.pdf#page=50"
+      ]
+    ]
+  },
+  {
+    "facts": [
+      "Гостиницу проектировали Л. М. Поляков и А. Б. Борецкий.",
+      "В оформлении использованы мотивы русской архитектуры конца XVII и начала XVIII века.",
+      "В парадном вестибюле можно увидеть барельеф с Георгием Победоносцем.",
+      "Длина одной из люстр — около 15,5 метра. Она проходит через несколько этажей.",
+      "В ресторане гостиницы сохранился деревянный потолок. Взгляните на него, если окажетесь внутри."
+    ],
+    "visit": "Посещение исторических интерьеров заранее согласуйте с гостиницей.",
+    "refs": [
+      [
+        "Архитектурный каталог Москвы",
+        "https://www.mos.ru/upload/documents/files/844/MOSKVAKOTORAYaEST%282012god%29.pdf#page=304"
+      ],
+      [
+        "Московское наследие",
+        "https://www.mos.ru/upload/documents/files/3418/Moskovskoenasledie20.pdf#page=19"
+      ],
+      [
+        "Интерьеры гостиницы",
+        "https://liveinmsk.ru/places/doma/gostinica-leningradskaya"
+      ]
+    ]
+  },
+  {
+    "facts": [
+      "Первый этап пришёлся на 1938–1940 годы. К работам вернулись в 1948 году и завершили их в 1952-м.",
+      "Дом спроектировали Дмитрий Чечулин и Андрей Ростковский. Главным инженером был Лев Гохман.",
+      "Дмитрий Чечулин сам жил в доме, который помог создать. Среди его соседей была актриса Фаина Раневская.",
+      "В корпусе Б находится музей-квартира балерины Галины Улановой.",
+      "До «Иллюзиона» в доме работал кинотеатр «Знамя»."
+    ],
+    "visit": "Проверьте афишу кинотеатра «Иллюзион» и расписание музея-квартиры Улановой.",
+    "refs": [
+      [
+        "Московское наследие",
+        "https://www.mos.ru/upload/documents/files/8632/MosNas1_2025Spv11.pdf#page=50"
+      ],
+      [
+        "Бахрушинский музей",
+        "https://www.bakhrushinmuseum.ru/branch/mku/"
+      ]
+    ]
+  }
+];
+KEYS.forEach((k,i)=>Object.assign(k,EXTRA[i]));
+const WORD="ИСТОРИЯ";
+
+</script>
+<script>
+/* ============ ДАННЫЕ КАРТЫ ============
+   Координаты зданий сверены по OpenStreetMap (Nominatim) и адресам.
+   bld: само здание, vp: точка, с которой его лучше всего снимать
+   (расстояние попадает в зону съёмки: верх здания виден под углом 8–28° над горизонтом).
+   Тропа (велосипедная) построена по данным OpenStreetMap и упрощена. Всё лежит в приложении: карте не нужен интернет. */
+const MAPDATA = {
+  bld: { mgu:[55.70291,37.53076], ukr:[55.75146,37.56549], mid:[55.74556,37.58283], kud:[55.75916,37.58088],
+         krv:[55.76984,37.64886], len:[55.77398,37.65174], kot:[55.74614,37.64237] },
+  vp:  { mgu:[55.70618,37.53659], ukr:[55.75000,37.57520], mid:[55.73939,37.58577], kud:[55.76150,37.57905],
+         krv:[55.76420,37.65632], len:[55.77840,37.65676], kot:[55.74717,37.63857] },
+  track: [
+    [55.70595,37.53618],[55.7056,37.53678],[55.70884,37.54261],[55.71019,37.54029],[55.71151,37.53874],[55.71281,37.53766],[55.7146,37.53657],[55.71799,37.53556],[55.71944,37.53542],[55.72548,37.53509],[55.72585,37.53514],[55.72635,37.53558],[55.72676,37.53613],[55.72739,37.53759],[55.7279,37.53935],[55.72812,37.54082],[55.72853,37.54586],[55.72888,37.54736],[55.73549,37.56208],[55.73636,37.56356],[55.73753,37.56508],[55.7424,37.57028],[55.74488,37.57234],[55.7454,37.57613],[55.74799,37.57623],[55.75002,37.57587],
+    [55.74763,37.57600],[55.74708,37.57645],[55.74656,37.57641],[55.74655,37.57692],[55.74607,37.57697],[55.74629,37.57946],[55.74600,37.57961],[55.74609,37.58038],[55.74590,37.58042],[55.74447,37.57892],[55.74367,37.57837],[55.74355,37.57903],[55.74297,37.57934],[55.74117,37.57866],[55.74059,37.58094],[55.74088,37.58423],[55.74081,37.58456],[55.73939,37.58577],[55.74377,37.58392],[55.74410,37.58729],[55.74406,37.58823],[55.74447,37.58854],[55.74554,37.58863],[55.74740,37.58825],[55.74830,37.59107],[55.74849,37.59125],[55.74916,37.59098],[55.74940,37.59127],[55.75142,37.58998],[55.75138,37.58914],[55.75159,37.58881],[55.75160,37.58747],[55.75073,37.58351],[55.75229,37.58358],[55.75245,37.58281],[55.75279,37.58282],[55.75281,37.58240],[55.75266,37.58240],[55.75265,37.57592],[55.75281,37.57520],[55.75335,37.57505],[55.75688,37.57817],[55.75799,37.57855],[55.76040,37.57859],[55.76150,37.57903],[55.76245,37.57937],[55.76367,37.57833],[55.76546,37.57803],[55.76675,37.57860],[55.76782,37.57939],[55.76972,37.58155],[55.76994,37.58370],[55.76983,37.58468],[55.77407,37.59221],[55.77395,37.59263],[55.77093,37.59768],[55.77059,37.59716],[55.77014,37.59775],[55.77139,37.60107],[55.77251,37.60506],[55.77298,37.60829],[55.77334,37.61236],[55.77353,37.62063],[55.77348,37.62461],[55.77326,37.62820],[55.77215,37.63678],[55.77167,37.63888],[55.76843,37.64978],[55.76420,37.65632],[55.76418,37.65670],[55.76491,37.65890],[55.76685,37.66419],[55.76965,37.66394],[55.76971,37.66806],[55.77003,37.66823],[55.77050,37.66792],[55.77120,37.66794],[55.77137,37.66736],[55.77164,37.66746],[55.77180,37.66710],[55.77247,37.66134],[55.77204,37.65562],[55.77206,37.65514],[55.77222,37.65490],[55.77286,37.65445],[55.77336,37.65450],[55.77426,37.65400],[55.77587,37.65827],[55.77618,37.65794],[55.77633,37.65846],[55.77809,37.65778],[55.77642,37.65834],[55.77634,37.65874],[55.77480,37.65283],[55.77475,37.65150],[55.77366,37.64829],[55.76967,37.64263],[55.76590,37.63622],[55.76565,37.63637],[55.76290,37.64158],[55.76179,37.64320],[55.75573,37.64811],[55.75437,37.64764],[55.75148,37.64564],[55.75111,37.64499],[55.75069,37.64293],[55.75041,37.64225],[55.74889,37.64097],[55.74717,37.63857]
+  ],
+  /* реки: [1, точки] = Яуза, [0, точки] = Москва-река */
+  river: [
+    [0,[[55.7526,37.5185],[55.7473,37.5224]]],
+    [0,[[55.7103,37.5592],[55.7108,37.5654],[55.7116,37.5696],[55.7131,37.5749],[55.7142,37.5776]]],
+    [0,[[55.7469,37.5443],[55.75,37.5513]]],
+    [0,[[55.7536,37.564],[55.7534,37.5679],[55.7527,37.5708],[55.752,37.5721]]],
+    [1,[[55.782,37.6994],[55.7815,37.6996],[55.7799,37.7022],[55.7785,37.7029],[55.7775,37.7028],[55.7768,37.7021],[55.7725,37.6952],[55.772,37.6946],[55.7704,37.6937],[55.7695,37.6922]]],
+    [0,[[55.7584,37.5139],[55.7568,37.5163],[55.7546,37.5177],[55.7526,37.5185]]],
+    [0,[[55.6917,37.6289],[55.6867,37.6316],[55.6855,37.6332],[55.6846,37.6361],[55.6843,37.6396],[55.6845,37.6439],[55.6862,37.6652]]],
+    [0,[[55.7051,37.6285],[55.7035,37.6281],[55.6998,37.6281],[55.694,37.6283],[55.6917,37.6289]]],
+    [0,[[55.7281,37.5478],[55.7271,37.5449],[55.7256,37.5431],[55.724,37.5419],[55.7221,37.5412],[55.7201,37.5411],[55.7176,37.5419],[55.7156,37.5433],[55.7137,37.5459],[55.7126,37.5479]]],
+    [0,[[55.7473,37.5224],[55.7463,37.5236],[55.7453,37.5256],[55.7446,37.528],[55.7444,37.5324]]],
+    [0,[[55.7288,37.6542],[55.7276,37.6558],[55.7264,37.6567]]],
+    [0,[[55.7491,37.6251],[55.7492,37.6283],[55.7489,37.6321]]],
+    [0,[[55.7434,37.5728],[55.7386,37.5683],[55.7364,37.5658],[55.7351,37.5636],[55.7331,37.5591],[55.7299,37.553],[55.7281,37.5478]]],
+    [0,[[55.7468,37.6122],[55.7483,37.6176],[55.7488,37.6214],[55.7491,37.6251]]],
+    [1,[[55.7507,37.6705],[55.7503,37.6702],[55.7496,37.6685],[55.7484,37.667],[55.7481,37.6661],[55.7483,37.6648],[55.7496,37.6632],[55.7501,37.6622],[55.7505,37.6585],[55.7504,37.6573],[55.7498,37.654],[55.7494,37.6488]]],
+    [0,[[55.752,37.5721],[55.7515,37.573],[55.7503,37.574],[55.7489,37.5745],[55.7463,37.5744],[55.7454,37.5741]]],
+    [0,[[55.7489,37.6321],[55.7474,37.6377],[55.7466,37.6393],[55.745,37.6413],[55.7411,37.6449],[55.737,37.647]]],
+    [0,[[55.7264,37.6567],[55.7252,37.6574],[55.7233,37.6577],[55.722,37.6574],[55.7211,37.6566],[55.7201,37.6547],[55.7178,37.6497],[55.7168,37.6486],[55.7153,37.6484],[55.7136,37.649],[55.7118,37.65],[55.7106,37.6501],[55.7092,37.6495],[55.7084,37.6487],[55.7077,37.6471],[55.707,37.6422],[55.707,37.6408],[55.7077,37.6358],[55.7078,37.6339],[55.7076,37.6321],[55.7067,37.6295],[55.7055,37.6287]]],
+    [0,[[55.7142,37.5776],[55.7167,37.5821],[55.7193,37.5855],[55.7236,37.5903],[55.7263,37.5932],[55.731,37.5963],[55.7329,37.598],[55.7346,37.6],[55.7381,37.6067],[55.7431,37.6083],[55.7453,37.6101],[55.7468,37.6122]]],
+    [1,[[55.7695,37.6922],[55.7678,37.689],[55.7671,37.6884],[55.764,37.6858],[55.762,37.6858],[55.7603,37.6842],[55.7595,37.6826],[55.7591,37.6802],[55.7594,37.6739],[55.7592,37.6722],[55.7588,37.6713],[55.758,37.6705],[55.7576,37.6704],[55.7574,37.6709],[55.7566,37.6714]]],
+    [1,[[55.7561,37.6717],[55.754,37.6729],[55.7532,37.673],[55.7524,37.6725],[55.7507,37.6705]]],
+    [1,[[55.7494,37.6486],[55.7482,37.6419],[55.7466,37.6393]]],
+    [0,[[55.7677,37.48],[55.7682,37.4845],[55.7682,37.4872],[55.768,37.4897],[55.7655,37.4981],[55.7644,37.5011],[55.7618,37.5058],[55.7601,37.5104]]],
+    [0,[[55.7601,37.5104],[55.7588,37.5132],[55.7584,37.5139]]],
+    [0,[[55.7444,37.5324],[55.7446,37.5365],[55.7449,37.538],[55.7455,37.5404],[55.7462,37.5425],[55.7469,37.5443]]],
+    [0,[[55.75,37.5513],[55.7514,37.5545],[55.7531,37.5602],[55.7536,37.564]]],
+    [0,[[55.737,37.647],[55.7365,37.6472],[55.7313,37.6505],[55.7288,37.6542]]],
+    [0,[[55.7126,37.5479],[55.7123,37.5485],[55.711,37.5529],[55.7103,37.5569],[55.7103,37.5592]]]
+  ]
+};
+
+</script>
+<script>
+/* ============ КАРТА МАРШРУТА ============
+   Рисуется сама (SVG), без интернета и без тайлов.
+   Интрига: здания на карте не показаны. Видна только тропа и вопросы на её точках.
+   Здание появляется на карте, когда ключ от него открыт. */
+(function(){
+  const X0 = 37.52, Y0 = 55.785, KX = 62700, KY = 111200;
+  const mx = lon => (lon - X0) * KX, my = lat => (Y0 - lat) * KY;
+  const IDS = ['mgu','ukr','mid','kud','krv','len','kot'];
+  const D = MAPDATA;
+  const pts = a => a.map(p => mx(p[1]).toFixed(0) + ',' + my(p[0]).toFixed(0)).join(' ');
+  const rivers = D.river.map(([y, a]) => ({ y, p: pts(a) }));
+  const track = D.track;
+  const hav = (a, b) => { const r = Math.PI/180, p = (b[0]-a[0])*r, l = (b[1]-a[1])*r;
+    return 12742000 * Math.asin(Math.sqrt(Math.sin(p/2)**2 + Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin(l/2)**2)); };
+  // индексы точек обзора вдоль тропы
+  const split = []; { let from = 0;
+    IDS.forEach((id, i) => { let bi = from, bd = 1e9;
+      for (let j = from; j < track.length; j++){ const d = hav(track[j], D.vp[id]); if (d < bd){ bd = d; bi = j; } }
+      split.push(bi); from = bi; }); }
+  // Точки съёмки служат точными границами участков.
+  const path = track.slice();
+  split.forEach((j,i)=>path[j]=D.vp[IDS[i]]);
+  const segments=IDS.slice(1).map((_,i)=>path.slice(split[i],split[i+1]+1));
+  const full={vb:null}, $m=id=>document.getElementById(id);
+  const target=()=>selectedStop || nextStop()?.id;
+  function activeLeg(){return target()?Math.max(0,IDS.indexOf(target())-1):-1}
+  function fit(w,h,line,large){
+    const x=line.map(p=>mx(p[1])),y=line.map(p=>my(p[0]));
+    const left=large?30:24,right=large?74:24,top=large?78:24,bottom=large?118:24;
+    const dx=Math.max(...x)-Math.min(...x),dy=Math.max(...y)-Math.min(...y);
+    const u=Math.max(dx/Math.max(50,w-left-right),dy/Math.max(50,h-top-bottom));
+    return {x:Math.min(...x)+dx/2-(w+left-right)*u/2,y:Math.min(...y)+dy/2-(h+top-bottom)*u/2,w:w*u,h:h*u};
+  }
+  function draw(svg,vb,w,large){
+    const u=vb.w/w,leg=activeLeg(),all=large||leg<0;
+    svg.setAttribute('viewBox',[vb.x,vb.y,vb.w,vb.h].join(' '));
+    const o=rivers.map(r=>`<polyline class="m-river" style="stroke-width:${r.y?70:150}px" points="${r.p}"/>`);
+    function line(i,active){
+      const shape=pts(segments[i]);
+      const color=active?'var(--gold)':S.opened[IDS[i+1]]?'var(--ok)':'var(--trail)';
+      const width=active?3.5:2;
+      o.push(`<polyline class="m-cur" style="stroke:var(--map-bg);stroke-width:${(width+4)*u}px" points="${shape}"/>
+      <polyline class="m-cur" style="stroke:${color};stroke-width:${width*u}px" points="${shape}"/>`);
+    }
+    if(all)segments.forEach((_,i)=>{if(i!==leg)line(i,false)});
+    if(leg>=0)line(leg,true);
+    const markers=[];
+    IDS.forEach((id,i)=>{
+      if(!all&&i!==leg&&i!==leg+1)return;
+      const p=D.vp[id],x=mx(p[1]),y=my(p[0]);
+      const active=target()===id,done=!!S.opened[id];
+      markers.push({x,y,i,active,done});
+    });
+    let r=large?14:13;
+    for(const a of markers)for(const b of markers)if(a!==b)r=Math.min(r,Math.hypot(a.x-b.x,a.y-b.y)/u/2-3);
+    r=Math.max(6,r);
+    for(const {x,y,i,active,done} of markers){
+      const bg=active?'#F3CC77':done?'var(--ok)':'var(--panel)';
+      const fg=active?'#151D30':done?'var(--panel)':'var(--ink)';
+      o.push(`<g transform="translate(${x} ${y}) scale(${u})">
+      <circle r="${r+3}" fill="var(--map-bg)"/>
+      <circle r="${r-1}" fill="${bg}" stroke="${active?'#96671d':done?'var(--ok)':'var(--trail)'}" stroke-width="1.5"/>
+      <text text-anchor="middle" y="${r*.35}" fill="${fg}" style="font-size:${r}px;font-weight:700">${done?KEYS[i].letter:i+1}</text></g>`);
+    }
+    svg.innerHTML=o.join('');
+  }
+  window.renderMiniMap=function(){
+    const svg=$m('miniSvg'),w=svg.clientWidth||330,h=svg.clientHeight||180;
+    const i=activeLeg(),line=i<0?path:segments[i];
+    draw(svg,fit(w,h,line,false),w,false);
+    $m('miniCap').textContent=i<0?'Все точки пройдены':`Участок ${i+1} → ${i+2}   ·   ${KEYS[i].next}`;
+  };
+  function fitAll(){
+    const svg=$m('mapSvg');
+    full.vb=fit(svg.clientWidth||380,svg.clientHeight||620,path,true);drawFull();
+  }
+  function scaleBar(){ const el = $m('mapFull'), svg = $m('mapSvg'); if (!el || !full.vb) return;
+    const wpx = svg.clientWidth || 380, u = full.vb.w / wpx;
+    const steps = [100, 200, 500, 1000, 2000], m = steps.reduce((a, s) => (s/u <= 110 ? s : a), 100);
+    $m('mapScale').style.width = (m / u) + 'px'; $m('mapScaleT').textContent = m >= 1000 ? (m/1000) + ' км' : m + ' м'; }
+  function drawFull(){ const svg = $m('mapSvg'); draw(svg, full.vb, svg.clientWidth || 380, true); scaleBar(); }
+  function setView(vb){ // ограничения: не уезжать далеко и не приближать слишком сильно
+    const svg = $m('mapSvg'), wpx = svg.clientWidth || 380, hpx = svg.clientHeight || 600;
+    const minW = 300, maxW = Math.max(12000,fit(wpx,hpx,path,true).w);
+    let w = Math.min(maxW, Math.max(minW, vb.w)), h = w * hpx / wpx;
+    const cx = Math.min(MAXX, Math.max(-500, vb.x + vb.w/2)), cy = Math.min(MAXY, Math.max(-500, vb.y + vb.h/2));
+    full.vb = { x: cx - w/2, y: cy - h/2, w, h }; drawFull(); }
+  const MAXX = 9600, MAXY = 10000;
+  function zoomAt(f, px, py){ const svg = $m('mapSvg'), r = svg.getBoundingClientRect(), v = full.vb;
+    const fx = (px - r.left) / r.width, fy = (py - r.top) / r.height, nx = v.x + fx*v.w, ny = v.y + fy*v.h, w = v.w * f;
+    setView({ x: nx - fx*w, y: ny - fy*(w * v.h / v.w), w, h: w * v.h / v.w }); }
+  function openMap(){
+    const el = $m('mapFull'); el.hidden = false; document.body.classList.add('mapopen');
+    fitAll();
+  }
+  function closeMap(){ $m('mapFull').hidden = true; document.body.classList.remove('mapopen'); }
+  window.initMap = function(){
+    $m('miniMap').addEventListener('click', openMap);
+    $m('mapClose').addEventListener('click', closeMap);
+    $m('mapIn').addEventListener('click', () => { const r = $m('mapSvg').getBoundingClientRect(); zoomAt(0.6, r.left + r.width/2, r.top + r.height/2); });
+    $m('mapOut').addEventListener('click', () => { const r = $m('mapSvg').getBoundingClientRect(); zoomAt(1/0.6, r.left + r.width/2, r.top + r.height/2); });
+    $m('mapFit').addEventListener('click',fitAll);
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$m('mapFull').hidden) closeMap(); });
+    // жесты
+    const svg = $m('mapSvg'), ptr = new Map(); let last = null;
+    svg.style.touchAction = 'none';
+    svg.addEventListener('pointerdown', e => { svg.setPointerCapture(e.pointerId); ptr.set(e.pointerId, [e.clientX, e.clientY]); last = null; });
+    svg.addEventListener('pointermove', e => {
+      if (!ptr.has(e.pointerId)) return; const prev = ptr.get(e.pointerId); ptr.set(e.pointerId, [e.clientX, e.clientY]);
+      const r = svg.getBoundingClientRect(), v = full.vb;
+      if (ptr.size === 1){ const k = v.w / r.width; setView({ x: v.x - (e.clientX - prev[0]) * k, y: v.y - (e.clientY - prev[1]) * k, w: v.w, h: v.h }); }
+      else if (ptr.size === 2){ const [a, b] = [...ptr.values()], d = Math.hypot(a[0]-b[0], a[1]-b[1]);
+        if (last) zoomAt(last / d, (a[0]+b[0])/2, (a[1]+b[1])/2); last = d; }
+    });
+    const up = e => { ptr.delete(e.pointerId); last = null; };
+    svg.addEventListener('pointerup', up); svg.addEventListener('pointercancel', up);
+    svg.addEventListener('wheel', e => { e.preventDefault(); zoomAt(e.deltaY > 0 ? 1.18 : 0.85, e.clientX, e.clientY); }, { passive: false });
+    window.addEventListener('resize', () => { if (!$m('mapFull').hidden) fitAll(); renderMiniMap(); });
+  };
+})();
+
+</script>
+<script>
+/* Нейросеть: узнаёт, какая из семи высоток в кадре (или «не высотка»).
+   DINOv2-small (int8, ONNX) + линейная голова. Всё локально, интернет не нужен.
+   Recognizer.load() подгружает onnxruntime-web и модель (один раз), Recognizer.classify(canvas) даёт
+   { cls, prob, margin, ok, probs }. ok = это высотка, уверенность >= порога и отрыв от второго места >= margin. */
+const Recognizer = (function(){
+  let sess = null, H = null, loading = null;
+  const MEAN = [0.485, 0.456, 0.406], STD = [0.229, 0.224, 0.225], N = 224;
+
+  function loadScript(src){
+    return new Promise((res, rej)=>{ const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = ()=>rej(new Error('не загрузился ' + src)); document.head.appendChild(s); });
+  }
+  function load(){
+    if (!loading) loading = (async ()=>{
+      H = await (await fetch('head.json')).json();
+      if (typeof ort === 'undefined') await loadScript('ort.wasm.min.js');
+      ort.env.wasm.wasmPaths = new URL('./', document.baseURI).href; ort.env.wasm.numThreads = 1;
+      sess = await ort.InferenceSession.create('dinov2_small_int8.onnx', { executionProviders: ['wasm'] });
+    })().catch(e=>{ loading = null; throw e; });
+    return loading;
+  }
+
+  /* три вида кадра: весь кадр, центральный квадрат, квадрат ближе (так же, как при обучении) */
+  function tensor(src){
+    const w = src.width, h = src.height, s = Math.min(w, h), cx = w / 2, cy = h / 2;
+    const boxes = [[0, 0, w, h], [cx - s / 2, cy - s / 2, s, s], [cx - s * .35, cy - s * .35, s * .7, s * .7]];
+    const c = document.createElement('canvas'); c.width = c.height = N;
+    const g = c.getContext('2d', { willReadFrequently: true }); g.imageSmoothingQuality = 'high';
+    const out = new Float32Array(boxes.length * 3 * N * N);
+    boxes.forEach((b, v)=>{
+      g.drawImage(src, b[0], b[1], b[2], b[3], 0, 0, N, N);
+      const d = g.getImageData(0, 0, N, N).data, base = v * 3 * N * N;
+      for (let i = 0; i < N * N; i++) for (let k = 0; k < 3; k++) out[base + k * N * N + i] = (d[i * 4 + k] / 255 - MEAN[k]) / STD[k];
+    });
+    return new ort.Tensor('float32', out, [boxes.length, 3, N, N]);
+  }
+  function softmax(z){ const m = Math.max(...z), e = z.map(v => Math.exp(v - m)), s = e.reduce((a, b) => a + b, 0); return e.map(v => v / s); }
+
+  async function classify(src){
+    await load();
+    const res = await sess.run({ pixel_values: tensor(src) });
+    const o = res.last_hidden_state, f = o.data, V = o.dims[0], T = o.dims[1], C = o.dims[2];   // [views, 257, 384]
+    const K = H.classes.length, p = new Array(K).fill(0);
+    for (let v = 0; v < V; v++){
+      const feat = new Float32Array(2 * C), base = v * T * C;
+      for (let j = 0; j < C; j++){ feat[j] = f[base + j]; let a = 0; for (let t = 1; t < T; t++) a += f[base + t * C + j]; feat[C + j] = a / (T - 1); }
+      const z = new Array(K);
+      for (let c = 0; c < K; c++){ let a = H.b[c]; const W = H.W[c]; for (let j = 0; j < 2 * C; j++) a += W[j] * ((feat[j] - H.mean[j]) / H.sd[j]); z[c] = a; }
+      softmax(z).forEach((q, i)=>p[i] += q / V);
+    }
+    const order = p.map((v, i)=>i).sort((i, j)=>p[j] - p[i]), top = order[0], sec = order[1], cls = H.classes[top];
+    const probs = {}; H.classes.forEach((c, i)=>probs[c] = +p[i].toFixed(3));
+    return { cls, prob: p[top], margin: p[top] - p[sec], ok: cls !== 'other' && p[top] >= H.threshold && p[top] - p[sec] >= H.margin, probs };
+  }
+  return { load, classify };
+})();
+
+</script>
+<script>
+/* ============ АНИМАЦИИ И ГРАФИКА ============
+   Частицы (искры, салют), силуэт города, заставка, полёт буквы, финал, открытка.
+   Всё уважает системную настройку «Уменьшение движения»: тогда анимации пропускаются. */
+const FX = (function(){
+'use strict';
+const REDUCE = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+const GOLD = ['#FFE3A3','#F1C36A','#E3B65E','#FFF4D6','#FFB84D'];
+const sleep = ms => new Promise(r=>setTimeout(r, ms));
+
+/* ---------- частицы на одном canvas поверх всего ---------- */
+let cv = null, g = null, dpr = 1, parts = [], running = false;
+function ensure(){
+  if (!cv){ cv = document.getElementById('fx'); g = cv.getContext('2d'); addEventListener('resize', size); size(); }
+}
+function size(){ dpr = Math.min(2, window.devicePixelRatio || 1); cv.width = innerWidth*dpr; cv.height = innerHeight*dpr; }
+function kick(){ if (!running){ running = true; requestAnimationFrame(tick); } }
+let last = 0;
+function tick(t){
+  const dt = Math.min(40, last ? t-last : 16)/16.67; last = t;
+  g.setTransform(1,0,0,1,0,0); g.clearRect(0,0,cv.width,cv.height);
+  g.setTransform(dpr,0,0,dpr,0,0); g.globalCompositeOperation = 'lighter';
+  for (let i=parts.length-1;i>=0;i--){
+    const p = parts[i]; p.life -= dt;
+    if (p.life <= 0){ parts.splice(i,1); continue; }
+    const k = p.life/p.max;
+    if (p.type === 'spark'){
+      const px = p.x, py = p.y;
+      p.vx *= Math.pow(p.drag, dt); p.vy = p.vy*Math.pow(p.drag, dt) + p.grav*dt;
+      p.x += p.vx*dt; p.y += p.vy*dt;
+      g.strokeStyle = p.color; g.globalAlpha = Math.min(1, k*1.6); g.lineWidth = p.size*(0.4+k*0.6); g.lineCap = 'round';
+      g.beginPath(); g.moveTo(px - p.vx*1.5, py - p.vy*1.5); g.lineTo(p.x, p.y); g.stroke();
+    } else if (p.type === 'ring'){
+      const r = p.r0 + (p.r1-p.r0)*(1-k);
+      g.strokeStyle = p.color; g.globalAlpha = k*0.8; g.lineWidth = 2 + 4*k;
+      g.beginPath(); g.arc(p.x, p.y, r, 0, Math.PI*2); g.stroke();
+    } else if (p.type === 'rays'){
+      const e = 1-k, len = p.len*(0.3+e*0.9); p.rot += 0.01*dt;
+      g.globalAlpha = Math.sin(Math.PI*e)*0.55; g.lineWidth = 3;
+      const grd = g.createRadialGradient(p.x,p.y,0,p.x,p.y,len); grd.addColorStop(0,'rgba(255,236,190,1)'); grd.addColorStop(1,'rgba(255,200,110,0)');
+      g.strokeStyle = grd;
+      for (let j=0;j<p.n;j++){ const a = p.rot + j*Math.PI*2/p.n;
+        g.beginPath(); g.moveTo(p.x+Math.cos(a)*8, p.y+Math.sin(a)*8); g.lineTo(p.x+Math.cos(a)*len, p.y+Math.sin(a)*len); g.stroke(); }
+    } else if (p.type === 'glow'){
+      const r = p.r*(0.6+0.4*(1-k)); g.globalAlpha = k*0.9;
+      const grd = g.createRadialGradient(p.x,p.y,0,p.x,p.y,r); grd.addColorStop(0,'rgba(255,240,200,.9)'); grd.addColorStop(1,'rgba(255,190,90,0)');
+      g.fillStyle = grd; g.beginPath(); g.arc(p.x,p.y,r,0,Math.PI*2); g.fill();
+    }
+  }
+  g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
+  if (parts.length) requestAnimationFrame(tick); else { running = false; last = 0; g.setTransform(1,0,0,1,0,0); g.clearRect(0,0,cv.width,cv.height); }
+}
+function burst(x, y, o={}){
+  if (REDUCE) return; ensure();
+  const n = o.n || 46, sp = o.speed || 7, colors = o.colors || GOLD;
+  for (let i=0;i<n;i++){
+    const a = (o.dir ?? 0) + (Math.random()-0.5)*(o.spread ?? Math.PI*2), v = sp*(0.35+Math.random()*0.8);
+    const life = (o.life || 60)*(0.6+Math.random()*0.6);
+    parts.push({ type:'spark', x, y, vx:Math.cos(a)*v, vy:Math.sin(a)*v, grav:o.grav ?? 0.12, drag:o.drag ?? 0.965,
+      life, max:life, size: o.size || 3, color: colors[i % colors.length] });
+  }
+  if (o.ring !== false) parts.push({ type:'ring', x, y, r0:4, r1:o.ringR || 70, life:28, max:28, color:'rgba(255,225,160,1)' });
+  kick();
+}
+function rays(x, y, len=160){ if (REDUCE) return; ensure(); parts.push({ type:'rays', x, y, len, n:14, rot:Math.random()*6, life:55, max:55 }); kick(); }
+function glow(x, y, r=120){ if (REDUCE) return; ensure(); parts.push({ type:'glow', x, y, r, life:40, max:40 }); kick(); }
+function firework(x, y){
+  const palettes = [GOLD, ['#FFFFFF','#DDE7FF','#AFC6FF'], ['#FFD0C2','#FF8F7A','#FFE3A3'], ['#E9D7FF','#C9A8FF','#FFF4D6']];
+  burst(x, y, { n: 70, speed: 6.5, life: 75, grav: 0.07, drag: 0.972, colors: palettes[Math.floor(Math.random()*palettes.length)], ringR: 90, size: 2.6 });
+}
+function clear(){ parts = []; }
+
+/* ---------- силуэт города из контуров ключей ---------- */
+const HEIGHT_M = { mgu:240, ukr:198, mid:172, kud:156, krv:138, len:136, kot:176 };
+/* возвращает здания в координатах viewBox 1000×420 (земля на y=410) */
+function skyline(keys, W=1000, ground=410){
+  const n = keys.length, step = W/n;
+  return keys.map((k,i)=>{
+    const Htot = (HEIGHT_M[k.id] || 170)/240*330, crownH = Htot*0.52;
+    const s = Math.min(step*0.42, crownH/(2*k.aspect)), cH = k.aspect*2*s;
+    const cx = step*(i+0.5), crownBase = ground - (Htot - cH);
+    const P = ([x,y]) => [cx + x*s, crownBase - y*cH];
+    const right = k.half.map(P), left = k.half.slice().reverse().map(([x,y])=>P([-x,y]));
+    const pts = [...right, [cx+s, ground], [cx-s, ground], ...left];
+    const d = 'M' + pts.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L') + 'Z';
+    const tip = P([0,1]);
+    // окна: сетка прямоугольников в «стволе» башни
+    const win = []; const top = crownBase + 6, wx0 = cx - s*0.8;
+    for (let y=top; y<ground-10; y+=11) for (let x=wx0; x<cx+s*0.8-3; x+=Math.max(7, s*0.32)) win.push([x,y]);
+    return { id:k.id, letter:k.letter, d, tip, cx, s, crownBase, ground, win };
+  });
+}
+function skylineSVG(keys, cls, withWindows){
+  const B = skyline(keys);
+  return `<svg class="${cls}" viewBox="0 0 1000 420" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+    <defs><linearGradient id="bldLit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE3A3"/><stop offset="1" stop-color="#B98A35"/></linearGradient></defs>
+    ${B.map((b,i)=>`<g class="b" style="--i:${i}" data-id="${b.id}"><path class="bld" pathLength="1" d="${b.d}"/>${withWindows?`<g class="win">${b.win.map(([x,y])=>`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="3" height="5"/>`).join('')}</g>`:''}</g>`).join('')}
+    <rect class="ground" x="0" y="409" width="1000" height="11"/></svg>`;
+}
+function stars(el, n=46){
+  let h = ''; for (let i=0;i<n;i++){ const s = Math.random()<0.15 ? 3 : Math.random()<0.5 ? 2 : 1.4;
+    h += `<i style="left:${(Math.random()*100).toFixed(1)}%;top:${(Math.random()*70).toFixed(1)}%;width:${s}px;height:${s}px;animation-delay:${(Math.random()*3).toFixed(2)}s;animation-duration:${(2+Math.random()*3).toFixed(2)}s"></i>`; }
+  el.innerHTML = h;
+}
+
+/* ---------- заставка ---------- */
+function splash(keys){
+  return new Promise(resolve=>{
+    if (REDUCE){ resolve(); return; }
+    const el = document.createElement('div'); el.className = 'splash'; el.id = 'splash';
+    el.innerHTML = `<div class="stars"></div><div class="sglow"></div>${skylineSVG(keys,'skyline draw',false)}
+      <div class="stitle"><div class="eyebrow">велоквест · 7 высоток</div>
+      <h1 class="disp">${['Семь','высоток','Москвы'].map((w,i)=>`<span style="--w:${i}">${w}</span>`).join(' ').replace('</span> <span style="--w:2">','</span><br><span style="--w:2">')}</h1></div>`;
+    document.body.appendChild(el); stars(el.querySelector('.stars'), 60);
+    let done = false;
+    const finish = ()=>{ if (done) return; done = true; el.classList.add('out'); setTimeout(()=>{ el.remove(); resolve(); }, 520); };
+    el.addEventListener('pointerdown', finish);
+    setTimeout(()=>{ const r = el.querySelector('.skyline').getBoundingClientRect(); glow(r.left + r.width/2, r.top + r.height*0.35, 160); }, 1250);
+    setTimeout(finish, 3000);
+  });
+}
+
+/* ---------- буква летит в слово ---------- */
+function flyLetter(letter, x, y, tileEl){
+  return new Promise(resolve=>{
+    if (REDUCE || !tileEl || !tileEl.animate){ resolve(); return; }
+    const r = tileEl.getBoundingClientRect(), tx = r.left + r.width/2, ty = r.top + r.height/2;
+    const el = document.createElement('div'); el.className = 'flyl disp'; el.textContent = letter;
+    el.style.left = x + 'px'; el.style.top = y + 'px'; document.body.appendChild(el);
+    const dx = tx - x, dy = ty - y;
+    const a = el.animate([
+      { transform:'translate(-50%,-50%) scale(.2)', opacity:0 },
+      { transform:'translate(-50%,-50%) scale(1.6)', opacity:1, offset:.22 },
+      { transform:'translate(-50%,-50%) scale(1.35)', opacity:1, offset:.42 },
+      { transform:`translate(calc(-50% + ${dx*0.55}px), calc(-50% + ${dy*0.45 - 60}px)) scale(1)`, opacity:1, offset:.72 },
+      { transform:`translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(.55)`, opacity:1 }
+    ], { duration: 1250, easing:'cubic-bezier(.45,0,.2,1)', fill:'forwards' });
+    a.onfinish = ()=>{ burst(tx, ty, { n: 26, speed: 4.5, life: 40, ringR: 40 }); el.remove(); resolve(); };
+  });
+}
+
+/* ---------- финал: город зажигается, буквы встают в слово, салют ---------- */
+function finale(keys, opened, onPanel){
+  const el = document.createElement('div'); el.className = 'finale'; el.id = 'finale';
+  el.innerHTML = `<div class="stars"></div>
+    <div class="fword">${keys.map((k,i)=>`<span class="ft disp" style="--i:${i}">${k.letter}</span>`).join('')}</div>
+    ${skylineSVG(keys,'skyline fin',true)}
+    <div class="fpanel" id="fpanel"></div>`;
+  document.body.appendChild(el); stars(el.querySelector('.stars'), 80);
+  const bs = el.querySelectorAll('.skyline .b'), ts = el.querySelectorAll('.ft');
+  const svg = el.querySelector('.skyline'); let stop = false;
+  const tipXY = (i)=>{ const b = skyline(keys)[i], r = svg.getBoundingClientRect(), k = Math.min(r.width/1000, r.height/420);
+    const ox = r.left + (r.width - 1000*k)/2, oy = r.top + (r.height - 420*k);
+    return [ox + b.tip[0]*k, oy + b.tip[1]*k]; };
+  (async ()=>{
+    if (REDUCE){ bs.forEach(b=>b.classList.add('lit')); ts.forEach(t=>t.classList.add('in')); onPanel(el.querySelector('#fpanel')); return; }
+    await sleep(500);
+    for (let i=0;i<keys.length && !stop;i++){
+      bs[i].classList.add('lit'); ts[i].classList.add('in');
+      const [x,y] = tipXY(i); burst(x, y, { n: 30, speed: 5, life: 45, ringR: 50 });
+      if (window.Capacitor?.Plugins?.Haptics) try { window.Capacitor.Plugins.Haptics.impact({ style:'LIGHT' }); } catch(e){}
+      await sleep(420);
+    }
+    el.querySelector('.fword').classList.add('glow');
+    const t0 = performance.now();
+    (async function fw(){ while (!stop && performance.now()-t0 < 5200){
+      firework(innerWidth*(0.15+Math.random()*0.7), innerHeight*(0.12+Math.random()*0.3)); await sleep(380 + Math.random()*260); } })();
+    await sleep(900);
+    onPanel(el.querySelector('#fpanel'));
+  })();
+  return { el, close(){ stop = true; clear(); el.classList.add('out'); setTimeout(()=>el.remove(), 450); } };
+}
+
+/* ---------- открытка 1080×1920 ---------- */
+function loadImg(src){ return new Promise(res=>{ if (!src) return res(null); const i = new Image(); i.onload = ()=>res(i); i.onerror = ()=>res(null); i.src = src; }); }
+function rr(g, x, y, w, h, r){ g.beginPath(); g.moveTo(x+r,y); g.arcTo(x+w,y,x+w,y+h,r); g.arcTo(x+w,y+h,x,y+h,r); g.arcTo(x,y+h,x,y,r); g.arcTo(x,y,x+w,y,r); g.closePath(); }
+async function postcard(keys, opened, stats){
+  try { await Promise.all([document.fonts.load('600 80px Oswald'), document.fonts.load('500 40px "IBM Plex Sans"')]); } catch(e){}
+  const W = 1080, H = 1920, c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
+  const bg = x.createLinearGradient(0,0,0,H); bg.addColorStop(0,'#0B1222'); bg.addColorStop(0.55,'#1E2B48'); bg.addColorStop(1,'#3A3350');
+  x.fillStyle = bg; x.fillRect(0,0,W,H);
+  let seed = 7; const R = ()=>((seed = (seed*16807) % 2147483647) / 2147483647);
+  for (let i=0;i<140;i++){ x.globalAlpha = 0.3 + R()*0.7; x.fillStyle = '#FFF4D6'; const s = R()<0.1?3:1.6; x.fillRect(R()*W, R()*H*0.6, s, s); }
+  x.globalAlpha = 1;
+  x.fillStyle = '#E3B65E'; x.font = '500 34px "IBM Plex Sans", sans-serif'; x.textAlign = 'center';
+  x.fillText((stats.date || '').toUpperCase(), W/2, 120);
+  x.fillStyle = '#FFFFFF'; x.font = '600 96px Oswald, "Arial Narrow", sans-serif';
+  x.fillText('СЕМЬ ВЫСОТОК', W/2, 235); x.fillText('МОСКВЫ', W/2, 340);
+  // фото с точек: 4 + 3
+  const cw = 232, ch = 380, gap = 20;
+  const pos = []; const row = (n, y)=>{ const tw = n*cw + (n-1)*gap; for (let i=0;i<n;i++) pos.push([ (W-tw)/2 + i*(cw+gap), y ]); };
+  row(4, 420); row(3, 420 + ch + gap);
+  const imgs = await Promise.all(keys.map(k=>loadImg(opened[k.id]?.thumb)));
+  keys.forEach((k,i)=>{
+    const [px,py] = pos[i]; x.save(); rr(x, px, py, cw, ch, 22); x.clip();
+    x.fillStyle = '#16203A'; x.fillRect(px,py,cw,ch);
+    const im = imgs[i];
+    if (im){ const s = Math.max(cw/im.width, ch/im.height), iw = im.width*s, ih = im.height*s; x.drawImage(im, px+(cw-iw)/2, py+(ch-ih)/2, iw, ih); }
+    else { const b = skyline([k], 1000)[0], sc = 0.66; x.translate(px + cw/2 - b.cx*sc, py + ch - 410*sc - 4); x.scale(sc,sc);
+      x.fillStyle = 'rgba(227,182,94,.5)'; x.fill(new Path2D(b.d)); }
+    x.restore();
+    x.strokeStyle = 'rgba(227,182,94,.8)'; x.lineWidth = 3; rr(x, px, py, cw, ch, 22); x.stroke();
+    x.fillStyle = '#E3B65E'; x.beginPath(); x.arc(px+42, py+42, 28, 0, Math.PI*2); x.fill();
+    x.fillStyle = '#141B2B'; x.font = '600 36px Oswald, sans-serif'; x.textAlign = 'center'; x.fillText(k.letter, px+42, py+55);
+  });
+  // слово
+  const ty = 420 + ch*2 + gap + 90, tw = 118, tg = 16, tx0 = (W - (7*tw + 6*tg))/2;
+  keys.forEach((k,i)=>{ const tx = tx0 + i*(tw+tg); x.fillStyle = '#E3B65E'; rr(x, tx, ty, tw, 150, 16); x.fill();
+    x.fillStyle = '#141B2B'; x.font = '600 100px Oswald, sans-serif'; x.textAlign = 'center'; x.fillText(k.letter, tx+tw/2, ty+112); });
+  x.fillStyle = '#F2EBDD'; x.font = '500 40px "IBM Plex Sans", sans-serif';
+  x.fillText(stats.line || '', W/2, ty + 230);
+  // силуэт города
+  const B = skyline(keys); x.save(); x.translate(0, H - 420*1.08 + 10); x.scale(1.08, 1.08); x.translate(-40, 0);
+  x.fillStyle = 'rgba(227,182,94,.28)'; B.forEach(b=>x.fill(new Path2D(b.d))); x.restore();
+  return c;
+}
+
+return { REDUCE, burst, rays, glow, firework, clear, splash, flyLetter, finale, postcard, skylineSVG, stars, sleep };
+})();
+
+</script>
+<script>
+/* ============ «Семь высоток Москвы» (ключи от неба) ============
+   Интерфейс, камера, редактор контуров, экспорт пакета ключей.
+   Распознавание зданий выполняет recognizer.js. */
+'use strict';
+const CFG = {FW:720,FH:1280};
+const APP_VERSION = '1.8.0';
+
+const NATIVE = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+const Plug = name => (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins[name]) || null;
+const store = {
+  get(k, d){ try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch(e){ return d; } },
+  set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch(e){ return false; } }
+};
+/* ============ СЛОИ КОНТУРОВ ============
+   заводской (data.js)  <  проект (www/keys.json, едет внутри приложения)  <  правка на этом телефоне (редактор) */
+const FACTORY = Object.fromEntries(KEYS.map(k=>[k.id, { half: k.half, aspect: k.aspect }]));
+let PROJECT = {};
+let PHONE = store.get('sevenKeys.contours', {}) || {};
+function buildPoly(k){ k.poly = k.half.concat(k.half.slice(1).reverse().map(([x,y])=>[-x,y])); }
+function validEntry(e){
+  return !!e && Array.isArray(e.half) && e.half.length >= 3 && e.half.every(p=>Array.isArray(p) && p.length===2 && p.every(v=>typeof v==='number' && isFinite(v)))
+    && typeof e.aspect === 'number' && e.aspect > 0.15 && e.aspect < 6;
+}
+const sceneCache = {};
+function applyLayers(){
+  KEYS.forEach(k=>{
+    const ph = validEntry(PHONE[k.id]) ? PHONE[k.id] : null, pr = validEntry(PROJECT[k.id]) ? PROJECT[k.id] : null;
+    const src = ph || pr || FACTORY[k.id];
+    k.half = src.half; k.aspect = src.aspect; k.layer = ph ? 'phone' : pr ? 'project' : 'factory';
+    k.photo = (ph && ph.photo) || (pr && pr.photo) || null;
+    buildPoly(k);
+  });
+  for (const id in sceneCache) delete sceneCache[id];
+}
+async function loadProjectKeys(){
+  try { const r = await fetch('keys.json', { cache:'no-store' });
+    if (r.ok){ const j = await r.json(); if (j && j.keys && typeof j.keys === 'object') PROJECT = j.keys; } } catch(e){}
+  applyLayers();
+}
+const LAYER_NAME = { factory:'заводской контур', project:'контур из проекта (keys.json)', phone:'правка на этом телефоне' };
+KEYS.forEach((k,i)=>{ k.idx = i; });
+applyLayers();
+const KEY = Object.fromEntries(KEYS.map(k=>[k.id,k]));
+/* ============ СОСТОЯНИЕ ============ */
+const S = {tab:'route',keyId:'mgu',source:'camera',
+  opened: store.get('sevenKeys.v1', {}) || {}, meta: store.get('sevenKeys.meta', {}) || {}, busy:false, dirty:true };
+function save(){ if(!store.set('sevenKeys.v1', S.opened)||!store.set('sevenKeys.meta', S.meta)) toast('Не удалось сохранить прогресс. Проверь свободное место.'); }
+function startTimer(){ if (!S.meta.startedAt){ S.meta.startedAt = Date.now(); save(); } }
+const openedCount = ()=> KEYS.filter(k=>S.opened[k.id]).length;
+/* ============ ИСТОЧНИК КАДРА ============ */
+const $ = id => document.getElementById(id);
+const frame = $('frame');
+const fctx = frame.getContext('2d', { willReadFrequently:true });
+const video = document.createElement('video'); video.playsInline = true; video.muted = true; video.setAttribute('playsinline','');
+let stream=null,photoImg=null;
+function drawSource(){
+  let src=null, sw=0, sh=0;
+  if (S.source==='photo' && photoImg){ src=photoImg; sw=src.naturalWidth; sh=src.naturalHeight; }
+  else if (S.source==='camera' && video.readyState >= 2){ src = video; sw = video.videoWidth; sh = video.videoHeight; }
+  if(!sw||!sh){fctx.clearRect(0,0,frame.width,frame.height);return false;}
+  const scale=Math.min(1,1280/Math.max(sw,sh));
+  const w=Math.round(sw*scale),h=Math.round(sh*scale);
+  if(frame.width!==w||frame.height!==h){frame.width=w;frame.height=h;}
+  fctx.drawImage(src,0,0,w,h);
+  return true;
+}
+/* ============ UI ============ */
+const esc = s => String(s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let toastT; function toast(msg){ const t=$('toast'); t.textContent=msg; t.hidden=false; t.classList.remove('in'); void t.offsetWidth; t.classList.add('in'); clearTimeout(toastT); toastT=setTimeout(()=>t.hidden=true, 2800); }
+const sleep = ms => new Promise(r=>setTimeout(r, ms));
+function silSVG(k, open){
+  // Ключ: ручка-скруглённый квадрат (27% длины) с дыркой, шейка, стержень 7,5% длины,
+  // контур здания стоит на конце стержня. Снизу ничего не свисает. Тонкий шпиль убираем только на картинке.
+  let h = k.half; const i = h.findIndex(p=>p[0] >= 0.08);
+  if (i > 0) h = [[0, h[i][1]]].concat(h.slice(i));
+  const top = Math.max(...h.map(p=>p[1]));
+  const yc = 52, sh = 11, ty = yc - sh/2, bw = 46, bh = Math.min(40, k.aspect*2*(bw/2)*top), cx = 155 - bw/2;
+  const poly = h.concat(h.slice(1).reverse().map(([x,y])=>[-x,y]));
+  const pts = poly.map(([x,y])=>`${(cx+x*bw/2).toFixed(1)},${(ty+2-(y/top)*bh).toFixed(1)}`).join(' ');
+  const bx = 5, by = yc - 18, bs = 36, r = 9, hx = bx + bs/2;
+  const shapes = `<path d="M${bx+r} ${by}h${bs-2*r}a${r} ${r} 0 0 1 ${r} ${r}v${bs-2*r}a${r} ${r} 0 0 1 -${r} ${r}h-${bs-2*r}a${r} ${r} 0 0 1 -${r} -${r}v-${bs-2*r}a${r} ${r} 0 0 1 ${r} -${r}zM${hx+8.4} ${yc}a8.4 8.4 0 1 0 -16.8 0a8.4 8.4 0 1 0 16.8 0z" fill-rule="evenodd"/>
+    <rect x="${bx+bs-4}" y="${ty}" width="${155-(bx+bs-4)}" height="${sh}" rx="1.5"/>
+    <rect x="${bx+bs+2}" y="${ty-2.5}" width="6" height="${sh+5}" rx="1.5"/>
+    <polygon points="${pts}"/>`;
+  return open
+    ? `<svg viewBox="0 0 160 80" aria-hidden="true"><g class="sil-open">${shapes}</g></svg>`
+    : `<svg viewBox="0 0 160 80" aria-hidden="true"><g class="sil-edge">${shapes}</g><g class="sil-fill">${shapes}</g></svg>`;
+}
+function renderWord(popId){
+  $('word').innerHTML = KEYS.map(k=>{ const o=S.opened[k.id];
+    return `<div class="tile ${o? (o.mode==='scan'?'on':'photo'):''} ${popId===k.id?'pop':''}" title="${o?esc(k.name):'закрыто'}">${o?k.letter:''}</div>`; }).join('');
+}
+function statusChip(k){ const o=S.opened[k.id];
+  if (!o) return '<span class="chip">ждёт</span>';
+  if (o.mode==='scan') return '<span class="chip ok">открыт</span>';
+  return `<span class="chip ph">${o.mode==='photo'?'фото-зачёт':'код организатора'}</span>`; }
+function nextStop(){return KEYS.find(k=>!S.opened[k.id])}
+let selectedStop=nextStop()?.id;
+S.keyId=selectedStop||S.keyId;
+function renderRoute(){
+  const n=openedCount();
+  $('routeTop').innerHTML=n===7?'<button class="btn gold" id="toFinale">Открыть финал</button>':
+    `<div class="journey"><strong>Собрано ${n} из 7</strong><span>26,8 км · веломаршрут</span></div><div class="progress"><i style="width:${100*n/7}%"></i></div>`;
+  if(n===7)$('toFinale').onclick=showFinal;
+  $('route').innerHTML=KEYS.map((k,i)=>{
+    const done=!!S.opened[k.id],active=selectedStop===k.id&&!done;
+    return `<li class="stop ${done?'done':active?'next':''}">
+    <div class="num mono">${done?'✓':i+1}</div><div>
+    <button class="station" ${done?'data-facts="'+k.id+'"':'data-stop="'+k.id+'" aria-expanded="'+active+'"'}>${esc(k.name)}<span>${done?'Факты ›':active?'−':'+'}</span></button>
+    ${active?`<p>${esc(k.stop)}</p><button class="btn gold" data-shoot="${k.id}">Открыть камеру</button>`:''}
+    ${i<6?`<small class="leg">${esc(k.next)}</small>`:'<small class="leg">Финиш</small>'}</div></li>`;
+  }).join('');
+  if(window.renderMiniMap)renderMiniMap();
+}
+function renderKeys(){
+  const cells = KEYS.map((k,i)=>{ const o=S.opened[k.id];
+    return `<button class="key ${S.keyId===k.id?'sel':''} ${o?'open':''}" data-key="${k.id}" aria-label="${o?esc(k.name):'Закрытый ключ '+(i+1)}">${silSVG(k, !!o)}${o&&o.thumb?`<img class="thumb" alt="" src="${o.thumb}">`:''}
+      <span class="kl"><span>${o?esc(k.name):'Ключ '+(i+1)}</span><b>${o?k.letter:'?'}</b></span></button>`; });
+  cells.push(`<div class="key final"><span class="disp" style="font-size:28px">${openedCount()} / 7</span><span>ключей собрано</span></div>`);
+  $('keys').innerHTML = cells.join('');
+  const photos=KEYS.filter(k=>S.opened[k.id]?.thumb);
+  $('gallery').innerHTML=(photos.length?'<h3>Мои кадры</h3><div class="photos">'+photos.map(k=>`<button data-shot="${k.id}"><img alt="" src="${S.opened[k.id].thumb}">${esc(k.name)}</button>`).join('')+'</div>':'')+
+    (openedCount()===7?'<button class="btn gold" id="reopen">Открыть открытку</button>':'');
+  if($('reopen')) $('reopen').onclick=()=>makePostcard().catch(()=>toast('Не удалось создать открытку'));
+}
+$('gallery').onclick=e=>{
+  const k=KEY[e.target.closest('[data-shot]')?.dataset.shot]; if(!k)return;
+  openSheet(`<h2>${esc(k.name)}</h2><img class="postcard" alt="Мой кадр" src="${S.opened[k.id].thumb}"><button class="btn2" id="backShot">К галерее</button>`);
+  $('backShot').onclick=closeSheet;
+}
+function renderOverlay(){
+ const k=KEY[S.keyId];
+ $('badge').innerHTML=silSVG(k,true)+`<span>Ключ ${k.idx+1} из 7</span>`;
+}
+function setTab(t){
+  attempt++; S.tab=t;
+  document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected', String(b.dataset.tab===t)));
+  $('scr-route').hidden = t!=='route'; $('scr-keys').hidden = t!=='keys'; $('scr-cam').hidden = t!=='cam';
+  if (t==='route'){if(S.opened[selectedStop])selectedStop=nextStop()?.id;renderRoute()}; if (t==='keys') renderKeys(); if (t==='cam'){ S.dirty=true; renderOverlay(); }
+  if (t==='cam' && S.source==='camera') startCamera(); else stopCamera();
+  window.scrollTo(0,0);
+}
+function renderAll(){ renderWord(); renderRoute(); renderKeys(); renderOverlay(); }
+function resetResult(){
+  $('result').className='result'; $('result').hidden = true; $('resTitle').textContent='';
+  $('resHint').textContent=''; attempt++;
+}
+/* ---- тактильный отклик ---- */
+function buzz(kind){
+  try { const H = Plug('Haptics'); if (H){ kind==='warn' ? H.notification({ type:'WARNING' }) : kind==='light' ? H.impact({ style:'LIGHT' }) : H.notification({ type:'SUCCESS' }); return; } } catch(e){}
+  try { navigator.vibrate && navigator.vibrate(kind==='warn' ? [40,60,40] : [60,40,120]); } catch(e){}
+}
+function frameThumb(){
+ const c=document.createElement('canvas'),s=480/Math.max(frame.width,frame.height);
+ c.width=Math.round(frame.width*s);c.height=Math.round(frame.height*s);
+ c.getContext('2d').drawImage(frame,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.78);
+}
+function frameToClient(fx, fy){ const r = $('stage').getBoundingClientRect(); return { x: r.left + fx*r.width/CFG.FW, y: r.top + fy*r.height/CFG.FH }; }
+function setScanning(on){ $('stage').classList.toggle('scanning',on);
+  $('checkBtn').disabled = on; $('checkBtn').textContent = on ? 'Сверяю…' : 'Сверить'; }
+function restartClass(el, cls){ el.classList.remove(cls); void el.getBoundingClientRect(); el.classList.add(cls); }
+let attempt=0;
+async function doCheck(){
+  if(S.busy)return;
+  if(!drawSource())return toast(S.source==='photo'?'Сначала выбери фото.':'Нет кадра. Разреши доступ к камере или выбери фото.');
+  resetResult();
+  const ticket=attempt, k=KEY[S.keyId], shot=document.createElement('canvas');
+  shot.width=frame.width;shot.height=frame.height;shot.getContext('2d').drawImage(frame,0,0);
+  const thumb=frameThumb(),tip=frameToClient(360,640);
+  S.busy=true;setScanning(true);startTimer();
+  function hint(title,msg){
+    $('result').hidden=false;$('resTitle').textContent=title;$('resHint').textContent=msg;toast(title);buzz('warn');
+  }
+  try{
+    await Recognizer.load(); if(ticket!==attempt)return;
+    const ml=await Recognizer.classify(shot);
+    if(ticket!==attempt)return;
+    if(!(ml.prob>=0.9 && ml.margin>=0.15 && KEY[ml.cls])){
+      return hint('Не удалось узнать высотку','Помести башню по центру. Сними её со шпилем и частью фасада, без бликов и веток.');
+    }
+    if(ml.cls!==k.id)return hint('Попробуй другой ключ','Проверь, та ли точка выбрана в маршруте.');
+    setScanning(false);buzz('success');FX.rays(tip.x,tip.y,170);FX.glow(tip.x,tip.y,140);
+    restartClass($('flash'),'go');
+    await recordAndFly(k,'scan',ml.prob,thumb,tip);
+  }catch(e){if(ticket===attempt)hint('Не удалось завершить проверку','Попробуй ещё раз или перезагрузи страницу.');console.error(e)}
+  finally{S.busy=false;setScanning(false)}
+}
+async function recordAndFly(k, mode, score, thumb, from){
+  const was = S.opened[k.id];
+  if (!was || (was.mode!=='scan' && mode==='scan')) S.opened[k.id] = { mode, score: score||0, thumb: thumb || (was && was.thumb) || null, at: Date.now() };
+  if (KEYS.every(x=>S.opened[x.id]) && !S.meta.finishedAt) S.meta.finishedAt = Date.now();
+  save();
+  const bar = document.querySelector('.bar');
+  if (bar.getBoundingClientRect().top < -10){ window.scrollTo({ top:0, behavior: FX.REDUCE ? 'auto' : 'smooth' }); await sleep(FX.REDUCE ? 0 : 380); }
+  let p = from;
+  if (!p){ const r = $('stage').getBoundingClientRect(); p = { x: r.left + r.width/2, y: r.top + r.height*0.35 }; }
+  await FX.flyLetter(k.letter, p.x, p.y, $('word').children[k.idx]);
+  renderWord(k.id); renderKeys(); renderRoute(); renderOverlay();
+  buzz('light');
+  await sleep(FX.REDUCE ? 0 : 350);
+  showStory(k.id);
+}
+/* ============ ЛИСТЫ: история, правила, финал, фото ============ */
+function openSheet(html){ $('sheetCard').innerHTML = html; $('sheet').hidden = false; $('sheetCard').scrollTop = 0; }
+function closeSheet(){ $('sheet').hidden=true; }
+function showStory(id){
+  const k = KEY[id], i = k.idx, nextK = KEYS[i+1], allDone = KEYS.every(x=>S.opened[x.id]);
+  const o = S.opened[id]; let fi = 0;
+  openSheet(`<div class="row" style="justify-content:space-between"><span class="eyebrow">Точка ${i+1} из 7</span>${statusChip(k)}</div>
+    <div class="row" style="gap:16px;flex-wrap:nowrap"><div class="bigl disp">${k.letter}</div><h2 class="disp">${esc(k.name)}</h2></div>
+    ${o && o.thumb ? `<img class="shot" alt="Твой кадр" src="${o.thumb}">` : ''}
+    <p>${esc(k.story)}</p>
+    <div class="facts" id="facts">
+      <div class="fhead"><span class="eyebrow" id="fnum"></span>
+        <div class="fnav"><button id="fprev" aria-label="Предыдущий факт">‹</button><button id="fnext" aria-label="Следующий факт">›</button></div></div>
+      <p class="ftext" id="ftext" aria-live="polite"></p>
+      <div class="dots" id="fdots">${k.facts.map(()=>'<i></i>').join('')}</div>
+    </div>
+    <div class="visit"><h3 class="disp">Что посмотреть</h3><p>${esc(k.visit)}</p>
+    <details class="refs"><summary>Источники</summary>${k.refs.map(([label,url])=>`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a>`).join('')}</details></div>
+
+
+
+    ${o.mode!=='scan'?'<p class="small tip">Ключ открыт с пометкой: его можно пересканировать позже.</p>':''}
+
+    ${nextK && !allDone ? `<p class="small"><b>Дальше, ${k.next.replace('≈','около ')}:</b> ${esc(nextK.stop)}</p>` : ''}
+    <button class="btn" id="storyNext"></button>`);
+  const showFact = n => { fi = (n + k.facts.length) % k.facts.length;
+    const t = $('ftext'); restartClass(t, 'swap');
+    t.textContent = k.facts[fi]; $('fnum').textContent = `Факт ${fi+1} из ${k.facts.length}`;
+    [...$('fdots').children].forEach((d,j)=>d.classList.toggle('on', j===fi)); };
+  showFact(0);
+  $('fprev').onclick = ()=> showFact(fi-1);
+  $('fnext').onclick = ()=> showFact(fi+1);
+  let sx = null; const fb = $('facts');
+  fb.addEventListener('pointerdown', e=>{ sx = e.clientX; });
+  fb.addEventListener('pointerup', e=>{ if (sx===null) return; const d = e.clientX - sx; sx = null; if (Math.abs(d) > 40) showFact(fi + (d < 0 ? 1 : -1)); });
+
+  const fromRoute = !!S.fromRoute; S.fromRoute = false;
+  const btn = $('storyNext');
+  btn.textContent = fromRoute ? 'Закрыть' : allDone ? 'Прочитать слово дня' : 'Поехали дальше';
+  btn.onclick = ()=>{
+    closeSheet();
+    if (fromRoute) return;
+    if (allDone) return showFinal();
+    selectedStop=nextStop()?.id;S.keyId=selectedStop||S.keyId;resetResult();setTab('route');
+  };
+}
+function durationText(ms){ const m = Math.max(1, Math.round(ms/60000)), h = Math.floor(m/60); return h ? `${h} ч ${m%60} мин` : `${m} мин`; }
+function statsLine(){
+  const parts=['Маршрут ≈ 26,8 км'];
+  if (S.meta.startedAt && S.meta.finishedAt) parts.push(durationText(S.meta.finishedAt - S.meta.startedAt));
+  parts.push(openedCount()+' из 7 ключей');
+  return parts.join(' · ');
+}
+const dateText = ()=> new Date(S.meta.finishedAt || Date.now()).toLocaleDateString('ru-RU', { day:'numeric', month:'long', year:'numeric' });
+let finaleCtl = null;
+function showFinal(){
+  if (finaleCtl) finaleCtl.close();
+  stopCamera(); closeSheet();
+  finaleCtl = FX.finale(KEYS, S.opened, panel=>{
+    panel.innerHTML = `<span class="eyebrow">Слово дня собрано · ${dateText()}</span>
+      <p>Семь высоток и одна история, которую Москва рассказывает своими силуэтами.</p>
+      <p class="stat mono">${statsLine()}</p>
+      <button class="btn gold" id="finCard">Открытка с моими кадрами</button>
+      <div class="two2"><button class="btn2" id="finClose">Закрыть</button><button class="btn2" id="finAgain">Пройти заново</button></div>`;
+    panel.classList.add('in');
+    $('finClose').onclick = ()=>{ finaleCtl.close(); finaleCtl = null; setTab('route'); };
+    $('finAgain').onclick = ()=>{ const b = $('finAgain'); if (!b.dataset.sure){ b.dataset.sure = '1'; b.textContent = 'Точно? Нажми ещё раз'; return; }
+      S.opened = {}; S.meta = {};selectedStop=S.keyId=KEYS[0].id; save(); finaleCtl.close(); finaleCtl = null; resetResult(); renderAll(); setTab('route'); };
+    $('finCard').onclick = makePostcard;
+  });
+}
+async function makePostcard(){
+  const btn = $('finCard'); if (btn){ btn.disabled = true; btn.textContent = 'Рисую открытку…'; }
+  try {
+    const c = await FX.postcard(KEYS, S.opened, { date: dateText(), line: statsLine() });
+    const url = c.toDataURL('image/jpeg', 0.9);
+    if (finaleCtl){ finaleCtl.close(); finaleCtl = null; }
+    openSheet(`<span class="eyebrow">Открытка</span><img class="postcard" alt="Открытка с кадрами квеста" src="${url}">
+      <p class="small">«Поделиться» сохранит её в Фото или отправит друзьям. Ещё можно удержать палец на картинке.</p>
+      <button class="btn gold" id="pcShare">Поделиться</button><button class="btn2" id="pcClose">Закрыть</button>`);
+    $('pcShare').onclick = ()=> shareFile('otkrytka-7-klyuchey.jpg', 'image/jpeg', url.split(',')[1], true).catch(e=>toast('Не получилось: ' + e.message));
+    $('pcClose').onclick = ()=>{ closeSheet(); setTab('route'); };
+  } finally { if (btn && document.body.contains(btn)){ btn.disabled = false; btn.textContent = 'Открытка с моими кадрами'; } }
+}
+function showIntro(){
+  openSheet(`<span class="eyebrow">Велоквест · около 27 км</span>
+    <h2 class="disp">Семь высоток Москвы</h2>
+    <p>Москва спрятала семь ключей от неба. Каждый ключ: силуэт короны одной из высоток. Нейросеть проверит, подходит ли ключ к зданию в кадре. Собери семь букв и прочти слово дня.</p>
+    <ol class="steps">
+      <li>Раскрой точку маршрута, чтобы узнать, откуда снимать.</li>
+      <li>Нажми «Открыть камеру». Ключ выбран автоматически.</li>
+      <li>Помести башню со шпилем в кадр или выбери фото. Нажми «Сверить».</li>
+    </ol>
+    <p class="small">Кнопка «?» вверху показывает подсказки.</p>
+    <button class="btn" id="introGo">Начать</button>`);
+  $('introGo').onclick = ()=>{ closeSheet(); store.set('sevenKeys.intro', 1); };
+}
+function showView(id){ const k = KEY[id];
+  openSheet(`<span class="eyebrow">Вид с точки</span><h2 class="disp">${esc(k.name)}</h2><img class="postcard" alt="" src="${k.photo}"><button class="btn2" id="vClose">Закрыть</button>`);
+  $('vClose').onclick = closeSheet; }
+/* ============ ФАЙЛЫ: поделиться / сохранить ============ */
+async function shareFile(name, mime, data, isBase64){
+  const Fs = Plug('Filesystem'), Sh = Plug('Share');
+  if (NATIVE && Fs && Sh){
+    const opts = { path: name, data, directory:'DOCUMENTS', recursive:true }; if (!isBase64) opts.encoding = 'utf8';
+    const w = await Fs.writeFile(opts);
+    try { await Sh.share({ title: name, files: [w.uri] }); } catch(e){ /* меню закрыли */ }
+    toast('Копия лежит в «Файлы» → «На iPhone» → «7 ключей».');
+    return 'native';
+  }
+  const blob = isBase64 ? new Blob([Uint8Array.from(atob(data), ch=>ch.charCodeAt(0))], { type: mime }) : new Blob([data], { type: mime });
+  const file = new File([blob], name, { type: mime });
+  try { if (navigator.canShare && navigator.canShare({ files:[file] })){ await navigator.share({ files:[file], title:name }); return 'share'; } }
+  catch(e){ if (e && e.name === 'AbortError') return 'cancel'; }
+  const url = URL.createObjectURL(blob), a = document.createElement('a'); a.href = url; a.download = name;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url), 5000);
+  toast('Файл сохранён: ' + name); return 'download';
+}
+/* ============ КАМЕРА ============ */
+let wakeLock = null;
+async function keepAwake(on){
+  try { if (on && 'wakeLock' in navigator && !wakeLock){ wakeLock = await navigator.wakeLock.request('screen'); wakeLock.addEventListener('release', ()=>{ wakeLock = null; }); }
+        else if (!on && wakeLock){ await wakeLock.release(); wakeLock = null; } } catch(e){}
+}
+function stopCamera(){ if (stream){ stream.getTracks().forEach(t=>t.stop()); stream = null; video.srcObject = null; } keepAwake(false); }
+let camStarting=false;
+async function startCamera(){
+  if (stream || camStarting) return;
+  camStarting = true; const note = $('srcNote'); note.hidden = true;
+  try {
+    if (!navigator.mediaDevices?.getUserMedia) throw new Error('браузер не даёт доступ к камере');
+    stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode:{ ideal:'environment' }, width:{ideal:1920}, height:{ideal:1080} }, audio:false });
+    if (document.hidden || S.tab !== 'cam' || S.source !== 'camera'){ stopCamera(); return; }
+    video.srcObject = stream; await video.play();
+    keepAwake(true);
+  } catch(e){
+    stopCamera(); note.hidden = false;
+    note.textContent = (e && e.name === 'NotAllowedError')
+      ? 'Разреши доступ к камере в настройках браузера или выбери фото.'
+      : 'Камера не запустилась (' + (e.name || e.message) + '). Попробуй ещё раз или используй «Фото».';
+  } finally { camStarting = false; }
+}
+function setSourceUI(src){
+  document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.src===src)));
+}
+async function setSource(src){
+  if (src==='photo') $('photoInput').click();
+  S.source = src; S.dirty = true; resetResult();  
+  setSourceUI(src);
+  const note = $('srcNote'); note.hidden = true;
+   renderOverlay();
+  if (src==='camera') startCamera(); else stopCamera();
+  if (src==='photo' && !photoImg){ note.hidden = false; note.textContent = 'Выбери снимок высотки из галереи или сделай новый.'; }
+}
+document.addEventListener('visibilitychange', ()=>{
+  if (document.hidden) stopCamera(); else if (S.tab==='cam' && S.source==='camera' && $('editor').hidden && !$('finale')) startCamera();
+});
+$('photoInput').addEventListener('change', e=>{
+  const f = e.target.files && e.target.files[0]; if (!f) return;
+  const img = new Image(); img.onload = ()=>{URL.revokeObjectURL(img.src);if(S.source!=='photo')return;resetResult();photoImg = img; S.dirty = true; $('srcNote').hidden = true;  renderOverlay(); };img.onerror=()=>{URL.revokeObjectURL(img.src);toast('Не удалось открыть фото. Выбери другой файл.')};
+  img.src = URL.createObjectURL(f); e.target.value = '';
+});
+/* ---- подсказки по кнопке «?» ---- */
+function setTips(on){
+  document.body.classList.toggle('tips', on);
+  $('tipBtn').setAttribute('aria-pressed', String(on));
+  store.set('sevenKeys.tips', on ? 1 : 0);
+}
+$('tipBtn').onclick = ()=> setTips(!document.body.classList.contains('tips'));
+setTips(store.get('sevenKeys.tips', 0) === 1);
+/* ---- кнопки ---- */
+document.querySelectorAll('.tabs button').forEach(b=> b.onclick = ()=> setTab(b.dataset.tab));
+document.querySelectorAll('.seg button').forEach(b=> b.onclick = ()=> setSource(b.dataset.src));
+$('checkBtn').onclick = doCheck;
+$('route').addEventListener('click', e=>{
+  const v = e.target.closest('[data-view]'); if (v){ showView(v.dataset.view); return; }
+  const f = e.target.closest('[data-facts]'); if (f){ S.fromRoute = true; showStory(f.dataset.facts); return; }
+  const b=e.target.closest('[data-stop]');
+  if(b){
+    const id=b.dataset.stop;
+    selectedStop=selectedStop===id?null:id;S.keyId=id;renderRoute();
+    const row=$('route').querySelector('[data-stop="'+id+'"]');
+    row.focus({preventScroll:true});row.closest('li').scrollIntoView({block:'nearest'});return;
+  }
+  const shoot=e.target.closest('[data-shoot]');
+  if(shoot){S.keyId=shoot.dataset.shoot;S.source='camera';setSourceUI('camera');resetResult();startTimer();setTab('cam');}
+});
+$('keys').addEventListener('click', e=>{ const b = e.target.closest('[data-key]'); if (!b) return;
+  S.keyId = b.dataset.key; resetResult();  
+  setTab('cam'); });
+$('howBtn').onclick = showIntro;
+$('resetBtn').onclick = ()=>{ if(S.busy||!confirm('Удалить все ключи, кадры и время прохождения? Отменить это действие нельзя.'))return; S.opened={}; S.meta={};selectedStop=S.keyId=KEYS[0].id; save();resetResult();renderAll();setTab('route');toast('Прогресс сброшен.'); };
+$('sheet').addEventListener('click', e=>{ if (e.target.id==='sheet') closeSheet(); });
+/* ---- цикл отрисовки ---- */
+let lastMsg = null;
+function loop(){
+  if (S.tab==='cam' && (S.dirty || S.source==='camera')){
+    const ok = drawSource(); S.dirty = false;
+    const msg = ok ? '' : S.source==='camera' ? (stream ? 'Камера запускается…' : 'Камера выключена') : S.source==='photo' ? 'Нажми «Фото», чтобы выбрать снимок' : '';
+    if (msg !== lastMsg){ $('stageMsg').textContent = msg; $('stageMsg').hidden = !msg; lastMsg = msg; }
+  }
+  requestAnimationFrame(loop);
+}
+/* ============ РЕДАКТОР КОНТУРОВ ============
+   Фото с точки → тапы по правому краю силуэта сверху вниз → half + aspect + эталонное фото.
+   Лупа над пальцем помогает попасть точно в угол уступа. */
+const ED = { img:null, pts:[], drag:null };
+const edC = $('edCanvas'), edG = edC.getContext('2d'), loupe = $('edLoupe'), lg = loupe.getContext('2d');
+$('edKey').innerHTML = KEYS.map((k,i)=>`<option value="${k.id}">${i+1}. ${esc(k.name)}</option>`).join('');
+function openEditor(){ $('edKey').value = S.keyId; $('editor').hidden = false; stopCamera(); edDraw(); }
+function closeEditor(){ $('editor').hidden = true; if (S.tab==='cam' && S.source==='camera') startCamera(); }
+function edResult(){
+  const p = ED.pts; if (p.length < 3) return null;
+  const tip = p[0], base = p[p.length-1], W = base[0]-tip[0], H = base[1]-tip[1];
+  if (W <= 2 || H <= 2) return null;
+  const half = p.map(([x,y],i)=>{
+    if (i===0) return [0,1]; if (i===p.length-1) return [1,0];
+    return [ +Math.min(1, Math.max(0,(x-tip[0])/W)).toFixed(3), +Math.min(1, Math.max(0,(base[1]-y)/H)).toFixed(3) ];
+  });
+  return { half, aspect: +(H/(2*W)).toFixed(3), tip, base, W, H };
+}
+function edFit(){
+  const wrap = $('edWrap'), iw = edC.width, ih = edC.height;
+  const k = Math.min(wrap.clientWidth/iw, wrap.clientHeight/ih) || 1;
+  edC.style.width = Math.floor(iw*k) + 'px'; edC.style.height = Math.floor(ih*k) + 'px';
+}
+function edDraw(){
+  const r = edResult(), k = KEY[$('edKey').value];
+  if (!ED.img){ edC.width = 720; edC.height = 960; edG.fillStyle = '#0C111C'; edG.fillRect(0,0,720,960);
+    edG.fillStyle = '#9BA7BD'; edG.font = '30px sans-serif'; edG.textAlign = 'center'; edG.fillText('Нажми «Фото»', 360, 470); }
+  else { if (edC.width !== ED.img.width || edC.height !== ED.img.height){ edC.width = ED.img.width; edC.height = ED.img.height; } edG.drawImage(ED.img, 0, 0); }
+  const u = Math.max(2, edC.width/360);
+  if (r){ const poly = r.half.concat(r.half.slice(1).reverse().map(([x,y])=>[-x,y]));
+    edG.beginPath(); poly.forEach(([x,y],i)=>{ const X = r.tip[0]+x*r.W, Y = r.base[1]-y*r.H; i ? edG.lineTo(X,Y) : edG.moveTo(X,Y); }); edG.closePath();
+    edG.fillStyle = 'rgba(241,212,142,.25)'; edG.fill(); edG.strokeStyle = '#F1D48E'; edG.lineWidth = u; edG.stroke(); }
+  else if (ED.pts.length > 1){ edG.beginPath(); ED.pts.forEach(([x,y],i)=> i ? edG.lineTo(x,y) : edG.moveTo(x,y)); edG.strokeStyle = '#F1D48E'; edG.lineWidth = u; edG.stroke(); }
+  ED.pts.forEach(([x,y],i)=>{ edG.fillStyle = i===0 ? '#E0443A' : '#22D66B'; edG.beginPath(); edG.arc(x,y,u*2.2,0,Math.PI*2); edG.fill(); });
+  edFit();
+  $('edStatus').textContent = `Сейчас у ключа: ${LAYER_NAME[k.layer]}. Точек: ${ED.pts.length}.`;
+  $('edFactory').disabled = k.layer !== 'phone';
+  $('edTest').disabled = !ED.img || !r;
+}
+function edPoint(e){ const rc = edC.getBoundingClientRect(); return [ (e.clientX-rc.left)*edC.width/rc.width, (e.clientY-rc.top)*edC.height/rc.height ]; }
+function edLoupe(e, pt){
+  const wrap = $('edWrap').getBoundingClientRect(), size = 150, zoom = 3.2;
+  const scale = edC.width / edC.getBoundingClientRect().width, src = size/zoom*scale;
+  lg.clearRect(0,0,size,size); lg.save(); lg.beginPath(); lg.arc(size/2,size/2,size/2,0,Math.PI*2); lg.clip();
+  lg.fillStyle = '#000'; lg.fillRect(0,0,size,size);
+  lg.drawImage(edC, pt[0]-src/2, pt[1]-src/2, src, src, 0, 0, size, size);
+  lg.strokeStyle = '#FF3B30'; lg.lineWidth = 1.5; lg.beginPath(); lg.moveTo(size/2,size/2-14); lg.lineTo(size/2,size/2+14); lg.moveTo(size/2-14,size/2); lg.lineTo(size/2+14,size/2); lg.stroke();
+  lg.restore();
+  let lx = e.clientX - wrap.left - size/2, ly = e.clientY - wrap.top - size - 60;
+  if (ly < 4) ly = e.clientY - wrap.top + 60;
+  lx = Math.max(4, Math.min(wrap.width - size - 4, lx));
+  loupe.style.transform = `translate(${lx}px, ${ly}px)`; loupe.hidden = false;
+}
+edC.addEventListener('pointerdown', e=>{ if (!ED.img) return; e.preventDefault(); edC.setPointerCapture(e.pointerId); ED.drag = edPoint(e); edLoupe(e, ED.drag); });
+edC.addEventListener('pointermove', e=>{ if (!ED.drag) return; ED.drag = edPoint(e); edLoupe(e, ED.drag); });
+edC.addEventListener('pointerup', ()=>{ if (!ED.drag) return; ED.pts.push(ED.drag); ED.drag = null; loupe.hidden = true; edDraw(); });
+edC.addEventListener('pointercancel', ()=>{ ED.drag = null; loupe.hidden = true; });
+function loadEditorImage(file){
+  const img = new Image(); img.onload = ()=>{
+    const m = 2000, k = Math.min(1, m/Math.max(img.naturalWidth, img.naturalHeight));   // большие фото ужимаем: память телефона не резиновая
+    const c = document.createElement('canvas'); c.width = Math.round(img.naturalWidth*k); c.height = Math.round(img.naturalHeight*k);
+    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+    ED.img = c; ED.pts = []; edDraw(); URL.revokeObjectURL(img.src);
+  }; img.src = URL.createObjectURL(file);
+}
+/* эталонное фото: кадр вокруг обведённой короны, до 640 px */
+function refPhoto(r){
+  const img = ED.img, mX = r.W*1.1, top = Math.max(0, r.tip[1] - r.H*0.25), bot = Math.min(img.height, r.base[1] + r.H*0.9);
+  const x0 = Math.max(0, r.tip[0] - r.W - mX), x1 = Math.min(img.width, r.tip[0] + r.W + mX);
+  const w = x1-x0, h = bot-top, k = Math.min(1, 640/Math.max(w,h));
+  const c = document.createElement('canvas'); c.width = Math.round(w*k); c.height = Math.round(h*k);
+  c.getContext('2d').drawImage(img, x0, top, w, h, 0, 0, c.width, c.height);
+  return c.toDataURL('image/jpeg', 0.72);
+}
+function edSave(){
+  const r = edResult(); if (!r){ toast('Нужно минимум 3 точки: верхушка, уступы, нижний правый угол.'); return false; }
+  const id = $('edKey').value; PHONE[id] = { aspect: r.aspect, half: r.half, photo: refPhoto(r), at: Date.now() };
+  if (!store.set('sevenKeys.contours', PHONE)){ PHONE[id].photo = null; store.set('sevenKeys.contours', PHONE); toast('Память почти полная: контур сохранён без фото.'); }
+  else toast('Ключ сохранён на телефоне. Когда обведёшь все, нажми «Экспорт для проекта».');
+  applyLayers(); renderAll(); edDraw(); return true;
+}
+$('editorBtn').onclick = openEditor;
+$('edClose').onclick = closeEditor;
+$('edLoad').onclick = ()=> $('edFile').click();
+$('edFile').addEventListener('change', e=>{ const f = e.target.files && e.target.files[0]; if (f) loadEditorImage(f); e.target.value = ''; });
+$('edKey').onchange = ()=>{ edDraw(); };
+$('edUndo').onclick = ()=>{ ED.pts.pop(); edDraw(); };
+$('edClear').onclick = ()=>{ ED.pts = []; edDraw(); };
+$('edApply').onclick = edSave;
+$('edFactory').onclick = ()=>{ const id = $('edKey').value; delete PHONE[id]; store.set('sevenKeys.contours', PHONE);
+  applyLayers(); renderAll(); edDraw(); toast('Правка удалена, у ключа снова ' + LAYER_NAME[KEY[id].layer] + '.'); };
+/* проверить обведённый ключ прямо на этом фото */
+$('edTest').onclick = ()=>{
+  const r = edResult(); if (!r || !ED.img || !edSave()) return;
+  const id = $('edKey').value;
+  photoImg = ED.img; S.keyId = id; S.source = 'photo';  setSourceUI('photo');
+  closeEditor(); resetResult();  S.dirty = true; setTab('cam');
+  toast('Нажми «Сверить», чтобы проверить ключ на этом фото.');
+};
+/* пакет для проекта: все ключи со своими контурами плюс эталонные фото */
+function buildPackage(){
+  const keys = {};
+  KEYS.forEach(k=>{ const src = (validEntry(PHONE[k.id]) && PHONE[k.id]) || (validEntry(PROJECT[k.id]) && PROJECT[k.id]);
+    if (src) keys[k.id] = { name: k.name, aspect: src.aspect, half: src.half, photo: src.photo || null }; });
+  return { format:'sevenkeys-keys', version:1, app: APP_VERSION, exported: new Date().toISOString(), keys };
+}
+$('edExport').onclick = async ()=>{
+  const p = buildPackage(), n = Object.keys(p.keys).length;
+  if (!n) return toast('Сначала обведи и сохрани хотя бы один ключ.');
+  try { await shareFile('keys.json', 'application/json', JSON.stringify(p), false); } catch(e){ toast('Не получилось сохранить файл: ' + e.message); }
+};
+$('edImport').onclick = ()=> $('edImportFile').click();
+$('edImportFile').addEventListener('change', async e=>{
+  const f = e.target.files && e.target.files[0]; e.target.value = ''; if (!f) return;
+  try { const j = JSON.parse(await f.text()); let n = 0;
+    for (const id in (j.keys||{})) if (KEY[id] && validEntry(j.keys[id])){ PHONE[id] = { aspect: j.keys[id].aspect, half: j.keys[id].half, photo: j.keys[id].photo || null, at: Date.now() }; n++; }
+    if (!n) throw new Error('в файле нет подходящих контуров');
+    store.set('sevenKeys.contours', PHONE); applyLayers(); renderAll(); edDraw(); toast(`Загружено контуров: ${n}.`);
+  } catch(err){ toast('Файл не подошёл: ' + err.message); }
+});
+addEventListener('resize', ()=>{ if (!$('editor').hidden) edFit(); });
+/* ============ СТАРТ ============ */
+(async function init(){
+  
+  if (window.initMap) initMap();
+  resetResult(); renderAll(); setTab('route'); requestAnimationFrame(loop);
+  const splash = FX.splash(KEYS);
+  await loadProjectKeys(); renderAll();
+  Recognizer.load().catch(()=>{}); $('buildInfo').textContent='Версия '+APP_VERSION;
+  await splash;
+  if (!store.get('sevenKeys.intro', 0)) showIntro();
+  if ('serviceWorker' in navigator && !NATIVE && window.isSecureContext)
+    navigator.serviceWorker.register('sw.js').catch(()=>{});
+})();
+</script>
 </body>
 </html>
